@@ -143,7 +143,7 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
 <span class="fc" id="L143">        pA1.getBasis().bladeStream().forEach(b1 -&gt; {                                                             //Pick a blade in the outer algebra. Don't go parallel.</span>
 <span class="fc" id="L144">            Scale&lt;D&gt; tScale = new Scale&lt;D&gt;(mode, pA2.getBasis(), card);                                          //Create a zero Scale using the inner algebra</span>
 <span class="fc" id="L145">            Optional&lt;Blade&gt; similar = pA2.getBasis().bladeStream().filter(b2 -&gt; CanonicalBlade.equivalent(b1, b2)).findFirst(); //Find equivalent blade in inner algebra</span>
-<span class="pc bpc" id="L146" title="1 of 2 branches missed.">            if (similar.isPresent()) {                                                                          //If inner algebra has equivalent blade</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">            if (similar.isPresent()) {                                                                          //If inner algebra has equivalent blade</span>
 <span class="pc bpc" id="L147" title="1 of 5 branches missed.">                switch (mode) {</span>
 <span class="fc" id="L148">                    case COMPLEXD -&gt; tScale.put(similar.get(), (D) ComplexD.create(card, 1.0D, 0.0D));   //Replace weight at that blade to ONE</span>
 <span class="fc" id="L149">                    case COMPLEXF -&gt; tScale.put(similar.get(), (D) ComplexF.create(card, 1.0F, 0.0F));   //Replace weight at that blade to ONE</span>
@@ -165,36 +165,23 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
 <span class="fc" id="L165">        mapOfWeights.clear();</span>
 <span class="fc" id="L166">        bladeStream().forEachOrdered(b1 -&gt; {</span>
 <span class="fc" id="L167">            Scale&lt;D&gt; value = mapOfMaps.get(b1);</span>
-<span class="fc" id="L168">            value.getMap().keySet().stream().forEach(b2 -&gt; {</span>
-<span class="pc bpc" id="L169" title="1 of 5 branches missed.">                switch (mode) {</span>
-                    case COMPLEXD -&gt; {
-<span class="fc bfc" id="L171" title="All 2 branches covered.">                        if (!ComplexD.isZero((ComplexD) value.get(b2))) {</span>
-<span class="fc" id="L172">                            mapOfBlades.put(b1, b2);</span>
-<span class="fc" id="L173">                            mapOfWeights.put(new BladeDuet(b1, b2), mapOfMaps.get(b1).get(b2));</span>
-                        }
-                    }
-                    case COMPLEXF -&gt; {
-<span class="fc bfc" id="L177" title="All 2 branches covered.">                        if (!ComplexF.isZero((ComplexF) value.get(b2))) {</span>
-<span class="fc" id="L178">                            mapOfBlades.put(b1, b2);</span>
-<span class="fc" id="L179">                            mapOfWeights.put(new BladeDuet(b1, b2), mapOfMaps.get(b1).get(b2));</span>
-                        }
-                    }
-                    case REALD -&gt; {
-<span class="fc bfc" id="L183" title="All 2 branches covered.">                        if (!RealD.isZero((RealD) value.get(b2))) {</span>
-<span class="fc" id="L184">                            mapOfBlades.put(b1, b2);</span>
-<span class="fc" id="L185">                            mapOfWeights.put(new BladeDuet(b1, b2), mapOfMaps.get(b1).get(b2));</span>
-                        }
-                    }
-                    case REALF -&gt; {
-<span class="fc bfc" id="L189" title="All 2 branches covered.">                        if (!RealF.isZero((RealF) value.get(b2))) {</span>
-<span class="fc" id="L190">                            mapOfBlades.put(b1, b2);</span>
-<span class="fc" id="L191">                            mapOfWeights.put(new BladeDuet(b1, b2), mapOfMaps.get(b1).get(b2));</span>
-                        }
-                    } 
-                }
-<span class="fc" id="L195">            });</span>
-<span class="fc" id="L196">        });</span>
-<span class="fc" id="L197">    }</span>
+<span class="fc" id="L168">            value.bladesNotZeroStream().forEach(b2 -&gt; {                                                         //(!) this lets the Scale decide what ZERO means</span>
+<span class="fc" id="L169">                mapOfBlades.put(b1, b2);</span>
+<span class="fc" id="L170">                mapOfWeights.put(new BladeDuet(b1, b2), value.get(b2));</span>
+<span class="fc" id="L171">            });</span>
+<span class="fc" id="L172">        });</span>
+<span class="fc" id="L173">    }</span>
+
+    /**
+     * This stream produces BladeDuets that are the ordered pairs that appear in the weights map computed from 
+     * mapOfMaps. If no weight appears in mapOfMaps for a blade pair, the pair will not appear in this stream.
+     * That means this is a stream that may be used to discover non-zero weights no matter the clados mode.
+     * &lt;br&gt;&lt;br&gt;
+     * @return Stream of Blade pairs appearing in the weights map.
+     */
+    public Stream&lt;BladeDuet&gt; bladePairStream() {
+<span class="fc" id="L183">        return mapOfWeights.keySet().stream();</span>
+    }
 
     /**
      * This stream should produce the same output (blades from algebra1) as bladeStream(), but it does so by looking 
@@ -206,7 +193,7 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
      * @return Stream of Blades from algebra1 that appear as keys in mapOfMaps
      */
     public Stream&lt;Blade&gt; blade1PairStream() {
-<span class="fc" id="L209">        return mapOfBlades.keySet().stream();</span>
+<span class="fc" id="L196">        return mapOfBlades.keySet().stream();</span>
     }
 
     /**
@@ -219,7 +206,7 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
      * @return Stream of Blades from algebra2 that appear any Scale in mapOfMaps.
      */
     public Stream&lt;Blade&gt; blade2PairStream() {
-<span class="fc" id="L222">        return mapOfBlades.values().stream();</span>
+<span class="fc" id="L209">        return mapOfBlades.values().stream();</span>
     }
 
 
@@ -229,7 +216,7 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
      * @return Stream of Blades from algebra1 that are in the outer map
      */
     public Stream&lt;Blade&gt; bladeStream() {
-<span class="fc" id="L232">        return mapOfMaps.keySet().stream();</span>
+<span class="fc" id="L219">        return mapOfMaps.keySet().stream();</span>
     }
 
     /**
@@ -245,33 +232,33 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
      * @return Monad transformed by the cast operation
      */
     public Monad cast(Monad pM) {
-<span class="nc bnc" id="L248" title="All 2 branches missed.">        if (pM == null)                 return null;                                        //Oops. Nothing to do.</span>
-<span class="nc bnc" id="L249" title="All 2 branches missed.">        if (pM.getMode() != mode)       return pM;                                          //No. Mixed modes makes messes.</span>
-<span class="nc bnc" id="L250" title="All 2 branches missed.">        if (pM.getCardinal() != card)   return pM;                                          //No. Apples and Oranges.</span>
-<span class="nc" id="L251">        Scale&lt;D&gt; newScale = new Scale&lt;&gt;(mode, algebra2.getBasis(), card);                   //new zeroed Scale uses THIS mode and cardinal</span>
+<span class="nc bnc" id="L235" title="All 2 branches missed.">        if (pM == null)                 return null;                                        //Oops. Nothing to do.</span>
+<span class="nc bnc" id="L236" title="All 2 branches missed.">        if (pM.getMode() != mode)       return pM;                                          //No. Mixed modes makes messes.</span>
+<span class="nc bnc" id="L237" title="All 2 branches missed.">        if (pM.getCardinal() != card)   return pM;                                          //No. Apples and Oranges.</span>
+<span class="nc" id="L238">        Scale&lt;D&gt; newScale = new Scale&lt;&gt;(mode, algebra2.getBasis(), card);                   //new zeroed Scale uses THIS mode and cardinal</span>
 
-<span class="nc bnc" id="L253" title="All 2 branches missed.">        if (pM.sparseFlag)                                                  //Few grades in use, so blocks of zero weights are skipped</span>
-<span class="nc" id="L254">            pM  .bladeOfGradesStream()                                      //No parallelization (I think) because aggregating</span>
-<span class="nc" id="L255">                .forEach(b1 -&gt; {newScale.aggregate(                         //aggregate into the replacement Scale</span>
-<span class="nc" id="L256">                                GBuilder.copyOfScale(getScale(b1))             //a copy of the relevant Scale</span>
-<span class="nc" id="L257">                                        .scale(pM.get(b1)));                //weighted correctly for that blade. (Could be scaled by ZERO.)</span>
-<span class="nc" id="L258">                               }    //[the action for each non-zero blade in pM]</span>
-                        );          //[far edge of forEach loop]
+<span class="nc bnc" id="L240" title="All 2 branches missed.">        if (pM.sparseFlag)                                                  //Few grades in use, so blocks of zero weights are skipped</span>
+<span class="nc" id="L241">            pM  .bladeOfGradesStream()                                      //No parallelization (I think) because aggregating</span>
+<span class="nc" id="L242">                .forEach(b1 -&gt; {newScale.aggregate(                         //aggregate into the replacement Scale</span>
+<span class="nc" id="L243">                                GBuilder.copyOfScale(getScale(b1))             //a copy of the relevant Scale</span>
+<span class="nc" id="L244">                                        .scale(pM.get(b1)));                //weighted correctly for that blade. (Could be scaled by ZERO.)</span>
+<span class="nc" id="L245">                               }    //[the action for each non-zero blade in pM]</span>
+<span class="nc" id="L246">                        );          //[far edge of forEach loop]</span>
         else                                                                //Many grades in use, so individual zero weights are skipped.
-<span class="nc" id="L261">            pM  .getWeights()</span>
-<span class="nc" id="L262">                .bladesNotZeroStream()                                      //No parallelization (I think) because aggregating</span>
-<span class="nc" id="L263">                .forEach(b1 -&gt; {newScale.aggregate(                         //aggregate into the replacement Scale</span>
-<span class="nc" id="L264">                                GBuilder.copyOfScale(getScale(b1))             //a copy of the relevant Scale</span>
-<span class="nc" id="L265">                                        .scale(pM.get(b1)));                //weighted correctly for that blade. (Never scaled by ZERO.)</span>
-<span class="nc" id="L266">                               }    //[the action for each non-zero blade in pM]</span>
+<span class="nc" id="L248">            pM  .getWeights()</span>
+<span class="nc" id="L249">                .bladesNotZeroStream()                                      //No parallelization (I think) because aggregating</span>
+<span class="nc" id="L250">                .forEach(b1 -&gt; {newScale.aggregate(                         //aggregate into the replacement Scale</span>
+<span class="nc" id="L251">                                GBuilder.copyOfScale(getScale(b1))             //a copy of the relevant Scale</span>
+<span class="nc" id="L252">                                        .scale(pM.get(b1)));                //weighted correctly for that blade. (Never scaled by ZERO.)</span>
+<span class="nc" id="L253">                               }    //[the action for each non-zero blade in pM]</span>
                         );          //[far edge of forEach loop]
 
-<span class="nc" id="L269">        pM.setAlgebra(algebra2);</span>
-<span class="nc" id="L270">        try {pM.setScale(newScale);}                                                        //This should never fail because...</span>
-<span class="nc" id="L271">        catch (CladosMonadException e) {                                                    //the possible ways for it are...</span>
-<span class="nc" id="L272">            throw new IllegalArgumentException(&quot;Connection.cast error shouldn't happen&quot;);//prevented by use of algebra2.</span>
-<span class="nc" id="L273">        }</span>
-<span class="nc" id="L274">        return pM;</span>
+<span class="nc" id="L256">        pM.setAlgebra(algebra2);</span>
+<span class="nc" id="L257">        try {pM.setScale(newScale);}                                                        //This should never fail because...</span>
+<span class="nc" id="L258">        catch (CladosMonadException e) {                                                    //the possible ways for it are...</span>
+<span class="nc" id="L259">            throw new IllegalArgumentException(&quot;Connection.cast error shouldn't happen&quot;);//prevented by use of algebra2.</span>
+        }
+<span class="nc" id="L261">        return pM;</span>
     }
 
     /**
@@ -282,8 +269,8 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
      * @return Algebra (Either the first or second one depending on the boolean)
      */
     public Algebra getAlgebra(boolean pOuter) {
-<span class="fc bfc" id="L285" title="All 2 branches covered.">        if (pOuter)     return algebra1;</span>
-<span class="fc" id="L286">        else            return algebra2;</span>
+<span class="fc bfc" id="L272" title="All 2 branches covered.">        if (pOuter)     return algebra1;</span>
+<span class="fc" id="L273">        else            return algebra2;</span>
     }
 
     /**
@@ -293,7 +280,7 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
 	 */
     @Override
     public Cardinal getCardinal() {
-<span class="fc" id="L296">        return card;</span>
+<span class="fc" id="L283">        return card;</span>
     }
 
     /**
@@ -303,7 +290,7 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
 	 */
     @Override
     public CladosField getMode() {
-<span class="fc" id="L306">        return mode;</span>
+<span class="fc" id="L293">        return mode;</span>
     }
 
     /**
@@ -321,22 +308,20 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
      * @return Scale of D which extend ProtoN and other numeric interfaces
      */
     public Scale&lt;D&gt; getScale(Blade pB) {
-<span class="fc bfc" id="L324" title="All 2 branches covered.">        if (mapOfMaps.containsKey(pB))</span>
-<span class="fc" id="L325">            return mapOfMaps.get(pB);</span>
-<span class="fc" id="L326">        return null;</span>
+<span class="fc bfc" id="L311" title="All 2 branches covered.">        if (pB == null)                                         return null;    //Dodge the null pointer exception</span>
+<span class="fc" id="L312">        else return mapOfMaps.get(pB);                                          //If mapOfMaps does NOT have the key, return null.        </span>
     }
 
     /**
-     * Get the weight at the blade pair.
+     * Get the weight at the blade pair. If the blade pair isn't in the weights map, null is returned.
      * &lt;br&gt;&lt;br&gt;
      * @param pB1 Blade #1 of the pair (a row) for which to fetch a weight
      * @param pB2 Blade #2 of the pair (a col) for which to fetch a weight
      * @return D which is just a cladosF number. A child of ProtoN.
      */
     public D getWeight(Blade pB1, Blade pB2) {
-<span class="fc bfc" id="L337" title="All 2 branches covered.">        if (mapOfBlades.containsKey(pB1) &amp; mapOfBlades.containsValue(pB2))</span>
-<span class="fc" id="L338">            return mapOfWeights.get(new BladeDuet(pB1, mapOfBlades.get(pB1)));</span>
-<span class="fc" id="L339">        return null;</span>
+<span class="fc bfc" id="L323" title="All 6 branches covered.">        if (pB1 == null | pB2 == null)                          return null;    //Null is returned BECAUSE the blade pair can't exist</span>
+<span class="fc" id="L324">        else return mapOfWeights.get(new BladeDuet(pB1, pB2));                  //Null is returned IF the blade pair isn't in the map</span>
     }
 
     /**
@@ -347,11 +332,12 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
      * @return Frame of D which extend ProtoN and other numeric interfaces. Basically... this object.
      */
     public Connection&lt;D&gt; put(Blade pB, Scale&lt;D&gt; pS) {
-<span class="nc bnc" id="L350" title="All 2 branches missed.">        if (algebra1.getBasis().hasBlade(pB) &amp; pS.getBasis().hasBlade(pB)) {  //Ensures Scale's basis matches (well enough) Algebra's basis.</span>
-<span class="nc" id="L351">            mapOfMaps.put(pB, pS);</span>
-<span class="nc" id="L352">            setAltMaps();</span>
+<span class="fc bfc" id="L335" title="All 2 branches covered.">        if (pB == null)                                         return this;    //Do nothing.</span>
+<span class="pc bpc" id="L336" title="1 of 2 branches missed.">        if (algebra1.getBasis().hasBlade(pB) &amp; pS.getBasis().hasBlade(pB)) {    //Ensures Scale's basis matches (well enough) Algebra's basis.</span>
+<span class="fc" id="L337">            mapOfMaps.put(pB, pS);                                              //Do something</span>
+<span class="fc" id="L338">            setAltMaps();                                                       //that has ripple effects</span>
         }    
-<span class="nc" id="L354">        return this;</span>
+<span class="fc" id="L340">        return this;</span>
     }
 
     /**
@@ -362,29 +348,10 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
      * @return Connection of D which extend ProtoN and other numeric interfaces. Basically... this object.
      */
     public Connection&lt;D&gt; remove(Blade pB) {
-<span class="fc bfc" id="L365" title="All 2 branches covered.">        if (mapOfMaps.containsKey(pB)) {</span>
-<span class="fc" id="L366">            mapOfMaps.remove(pB);</span>
-<span class="fc" id="L367">            setAltMaps();</span>
-        }
-<span class="fc" id="L369">        return this;</span>
+<span class="fc bfc" id="L351" title="All 2 branches covered.">        if (pB == null)                        return this;                     //Do nothing.</span>
+<span class="fc bfc" id="L352" title="All 2 branches covered.">        if (mapOfMaps.remove(pB) != null)      setAltMaps();                    //Do something.</span>
+<span class="fc" id="L353">        return this;</span>
     }
-
-    /**
-     * This is the compliment of a blade stream involving the scaling maps that act as connection patches.
-	 * &lt;br&gt;&lt;br&gt;
-	 * Since the internal map can accept any of the CladosF numbers as values, there is a cast to a 'generic' type 
-	 * within this method. This would normally cause warnings by the compiler since the generic named in the internal 
-	 * map IS a ProtoN child AND casting an unchecked type could fail at runtime.
-	 * &lt;br&gt;&lt;br&gt;
-	 * That won't happen when CladosF builders are used because they can't build anything that is NOT a ProtoN child. 
-	 * Scale's internal map only accepts ProtoN child classes, so there is no danger of a failed cast operation... 
-	 * until someone creates a new ProtoN child class and fails to update the builders.
-	 * &lt;br&gt;&lt;br&gt;
-     * @return Stream of Scales of numbers (ProtoN children)
-     */
-    //public Stream&lt;Scale&lt;D&gt;&gt; scaleStream() {
-    //    return mapOfMaps.sequencedValues().stream();
-    //}
 
     /**
      * This method causes all coefficients to be set to zero re-using their cardinals.
@@ -393,7 +360,7 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
      * @return Connection after it has had all the numbers zero'd out.
      */
     protected Connection&lt;D&gt; zeroAll(CladosField pMode) {
-<span class="fc" id="L396">        return zeroAll(pMode, card);</span>
+<span class="fc" id="L363">        return zeroAll(pMode, card);</span>
 	}
 
     /**
@@ -404,12 +371,12 @@ public final class Connection&lt;D extends ProtoN &amp; Field &amp; Normalizable
      * @return Connection after it has had all the numbers zero'd out.
      */
     protected Connection&lt;D&gt; zeroAll(CladosField pMode, Cardinal pCard) {
-<span class="fc" id="L407">        bladeStream().forEach(b -&gt; {</span>
-<span class="fc" id="L408">             Scale&lt;D&gt; tScale = new Scale&lt;D&gt;(mode, algebra2.getBasis(), pCard);                                          //Create a zero Scale using the inner algebra</span>
-<span class="fc" id="L409">			    mapOfMaps.put(b, tScale);</span>
-<span class="fc" id="L410">            });</span>
-<span class="fc" id="L411">        setAltMaps();</span>
-<span class="fc" id="L412">		return this;</span>
+<span class="fc" id="L374">        bladeStream().forEach(b -&gt; {</span>
+<span class="fc" id="L375">             Scale&lt;D&gt; tScale = new Scale&lt;D&gt;(mode, algebra2.getBasis(), pCard);                                          //Create a zero Scale using the inner algebra</span>
+<span class="fc" id="L376">			    mapOfMaps.put(b, tScale);</span>
+<span class="fc" id="L377">            });</span>
+<span class="fc" id="L378">        setAltMaps();</span>
+<span class="fc" id="L379">		return this;</span>
 	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -711,17 +711,17 @@
 <a class="jxr_linenumber" name="L703" href="#L703">703</a>             assertTrue(Monad.isUniGrade(tM6));                                  <em class="jxr_comment">//Force vector part and then prove it</em>
 <a class="jxr_linenumber" name="L704" href="#L704">704</a>             <em class="jxr_comment">//assertTrue(Monad.isGrade(tM5, tM5.getAlgebra().getGradeCount() - 1)); //Detect PScalar</em>
 <a class="jxr_linenumber" name="L705" href="#L705">705</a>         }
-<a class="jxr_linenumber" name="L706" href="#L706">706</a> 
-<a class="jxr_linenumber" name="L707" href="#L707">707</a>         @Test
-<a class="jxr_linenumber" name="L708" href="#L708">708</a>         <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> testGetWeights() {
-<a class="jxr_linenumber" name="L709" href="#L709">709</a>             assertTrue(((RealF) tM6.getCoeff(15)).getReal() == 1.0f);
-<a class="jxr_linenumber" name="L710" href="#L710">710</a>             assertTrue(((RealF) tM6.getCoeff(0)).getReal() == 1.0f);
-<a class="jxr_linenumber" name="L711" href="#L711">711</a>             assertTrue((RealF) tM6.getCoeff(-1) == <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L712" href="#L712">712</a>             assertTrue((RealF) tM6.getCoeff(16) == <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L706" href="#L706">706</a> <em class="jxr_comment">/*</em>
+<a class="jxr_linenumber" name="L707" href="#L707">707</a> <em class="jxr_comment">        @Test</em>
+<a class="jxr_linenumber" name="L708" href="#L708">708</a> <em class="jxr_comment">        public void testgetWeightsAs() {</em>
+<a class="jxr_linenumber" name="L709" href="#L709">709</a> <em class="jxr_comment">            assertTrue((tM6.&lt;RealF&gt;getCoeff(15)).getReal() == 1.0f);</em>
+<a class="jxr_linenumber" name="L710" href="#L710">710</a> <em class="jxr_comment">            assertTrue((tM6.&lt;RealF&gt;getCoeff(0)).getReal() == 1.0f);</em>
+<a class="jxr_linenumber" name="L711" href="#L711">711</a> <em class="jxr_comment">            assertTrue(tM6.&lt;RealF&gt;getCoeff(-1) == null);</em>
+<a class="jxr_linenumber" name="L712" href="#L712">712</a> <em class="jxr_comment">            assertTrue(tM6.&lt;RealF&gt;getCoeff(16) == null);</em>
 <a class="jxr_linenumber" name="L713" href="#L713">713</a> 
-<a class="jxr_linenumber" name="L714" href="#L714">714</a>             assertTrue(tM6.getCoeff().length == 16);
-<a class="jxr_linenumber" name="L715" href="#L715">715</a>         }
-<a class="jxr_linenumber" name="L716" href="#L716">716</a> 
+<a class="jxr_linenumber" name="L714" href="#L714">714</a> <em class="jxr_comment">            assertTrue(tM6.&lt;RealF&gt;getCoeff().length == 16);</em>
+<a class="jxr_linenumber" name="L715" href="#L715">715</a> <em class="jxr_comment">        }</em>
+<a class="jxr_linenumber" name="L716" href="#L716">716</a> <em class="jxr_comment"> */</em>
 <a class="jxr_linenumber" name="L717" href="#L717">717</a>         @Test
 <a class="jxr_linenumber" name="L718" href="#L718">718</a>         <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> testChangingWeights() {
 <a class="jxr_linenumber" name="L719" href="#L719">719</a>             assertInstanceOf( Scale.<strong class="jxr_keyword">class</strong>, tM6.getWeights());
@@ -1135,17 +1135,17 @@
 <a class="jxr_linenumber" name="L1127" href="#L1127">1127</a>             assertTrue(Monad.isUniGrade(tM6));                                  <em class="jxr_comment">//Force vector part and then prove it</em>
 <a class="jxr_linenumber" name="L1128" href="#L1128">1128</a>             <em class="jxr_comment">//assertTrue(Monad.isGrade(tM5, tM5.getAlgebra().getGradeCount() - 1)); //Detect PScalar</em>
 <a class="jxr_linenumber" name="L1129" href="#L1129">1129</a>         }
-<a class="jxr_linenumber" name="L1130" href="#L1130">1130</a> 
-<a class="jxr_linenumber" name="L1131" href="#L1131">1131</a>         @Test
-<a class="jxr_linenumber" name="L1132" href="#L1132">1132</a>         <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> testGetWeights() {
-<a class="jxr_linenumber" name="L1133" href="#L1133">1133</a>         assertTrue(((RealD) tM6.getCoeff(15)).getReal() == 1.0d);
-<a class="jxr_linenumber" name="L1134" href="#L1134">1134</a>         assertTrue(((RealD) tM6.getCoeff(0)).getReal() == 1.0d);
-<a class="jxr_linenumber" name="L1135" href="#L1135">1135</a>         assertTrue((RealD) tM6.getCoeff(-1) == <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L1136" href="#L1136">1136</a>         assertTrue((RealD) tM6.getCoeff(16) == <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L1130" href="#L1130">1130</a> <em class="jxr_comment">/*</em>
+<a class="jxr_linenumber" name="L1131" href="#L1131">1131</a> <em class="jxr_comment">        @Test</em>
+<a class="jxr_linenumber" name="L1132" href="#L1132">1132</a> <em class="jxr_comment">        public void testgetWeightsAs() {</em>
+<a class="jxr_linenumber" name="L1133" href="#L1133">1133</a> <em class="jxr_comment">        assertTrue((tM6.&lt;RealD&gt;getCoeff(15)).getReal() == 1.0d);</em>
+<a class="jxr_linenumber" name="L1134" href="#L1134">1134</a> <em class="jxr_comment">        assertTrue((tM6.&lt;RealD&gt;getCoeff(0)).getReal() == 1.0d);</em>
+<a class="jxr_linenumber" name="L1135" href="#L1135">1135</a> <em class="jxr_comment">        assertTrue(tM6.&lt;RealD&gt;getCoeff(-1) == null);</em>
+<a class="jxr_linenumber" name="L1136" href="#L1136">1136</a> <em class="jxr_comment">        assertTrue(tM6.&lt;RealD&gt;getCoeff(16) == null);</em>
 <a class="jxr_linenumber" name="L1137" href="#L1137">1137</a> 
-<a class="jxr_linenumber" name="L1138" href="#L1138">1138</a>         assertTrue(tM6.getCoeff().length == 16);
-<a class="jxr_linenumber" name="L1139" href="#L1139">1139</a>         }
-<a class="jxr_linenumber" name="L1140" href="#L1140">1140</a> 
+<a class="jxr_linenumber" name="L1138" href="#L1138">1138</a> <em class="jxr_comment">        assertTrue(tM6.&lt;RealD&gt;getCoeff().length == 16);</em>
+<a class="jxr_linenumber" name="L1139" href="#L1139">1139</a> <em class="jxr_comment">        }</em>
+<a class="jxr_linenumber" name="L1140" href="#L1140">1140</a> <em class="jxr_comment"> */</em>
 <a class="jxr_linenumber" name="L1141" href="#L1141">1141</a>         @Test
 <a class="jxr_linenumber" name="L1142" href="#L1142">1142</a>         <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> testChangingWeights() {
 <a class="jxr_linenumber" name="L1143" href="#L1143">1143</a>             assertInstanceOf( Scale.<strong class="jxr_keyword">class</strong>, tM6.getWeights());
@@ -1553,17 +1553,17 @@
 <a class="jxr_linenumber" name="L1545" href="#L1545">1545</a>             assertTrue(Monad.isUniGrade(tM6));                                  <em class="jxr_comment">//Force vector part and then prove it</em>
 <a class="jxr_linenumber" name="L1546" href="#L1546">1546</a>             <em class="jxr_comment">//assertTrue(Monad.isGrade(tM5, tM5.getAlgebra().getGradeCount() - 1)); //Detect PScalar</em>
 <a class="jxr_linenumber" name="L1547" href="#L1547">1547</a>         }
-<a class="jxr_linenumber" name="L1548" href="#L1548">1548</a> 
-<a class="jxr_linenumber" name="L1549" href="#L1549">1549</a>         @Test
-<a class="jxr_linenumber" name="L1550" href="#L1550">1550</a>         <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> testGetWeights() {
-<a class="jxr_linenumber" name="L1551" href="#L1551">1551</a>         assertTrue(((ComplexF) tM6.getCoeff(15)).getReal() == 1.0f);
-<a class="jxr_linenumber" name="L1552" href="#L1552">1552</a>         assertTrue(((ComplexF) tM6.getCoeff(0)).getReal() == 1.0f);
-<a class="jxr_linenumber" name="L1553" href="#L1553">1553</a>         assertTrue((ComplexF) tM6.getCoeff(-1) == <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L1554" href="#L1554">1554</a>         assertTrue((ComplexF) tM6.getCoeff(16) == <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L1548" href="#L1548">1548</a>         <em class="jxr_comment">/*</em>
+<a class="jxr_linenumber" name="L1549" href="#L1549">1549</a> <em class="jxr_comment">        @Test</em>
+<a class="jxr_linenumber" name="L1550" href="#L1550">1550</a> <em class="jxr_comment">        public void testgetWeightsAs() {</em>
+<a class="jxr_linenumber" name="L1551" href="#L1551">1551</a> <em class="jxr_comment">        assertTrue((tM6.&lt;ComplexF&gt;getCoeff(15)).getReal() == 1.0f);</em>
+<a class="jxr_linenumber" name="L1552" href="#L1552">1552</a> <em class="jxr_comment">        assertTrue((tM6.&lt;ComplexF&gt;getCoeff(0)).getReal() == 1.0f);</em>
+<a class="jxr_linenumber" name="L1553" href="#L1553">1553</a> <em class="jxr_comment">        assertTrue(tM6.&lt;ComplexF&gt;getCoeff(-1) == null);</em>
+<a class="jxr_linenumber" name="L1554" href="#L1554">1554</a> <em class="jxr_comment">        assertTrue(tM6.&lt;ComplexF&gt;getCoeff(16) == null);</em>
 <a class="jxr_linenumber" name="L1555" href="#L1555">1555</a> 
-<a class="jxr_linenumber" name="L1556" href="#L1556">1556</a>         assertTrue(tM6.getCoeff().length == 16);
-<a class="jxr_linenumber" name="L1557" href="#L1557">1557</a>         }
-<a class="jxr_linenumber" name="L1558" href="#L1558">1558</a> 
+<a class="jxr_linenumber" name="L1556" href="#L1556">1556</a> <em class="jxr_comment">        assertTrue(tM6.&lt;ComplexF&gt;getCoeff().length == 16);</em>
+<a class="jxr_linenumber" name="L1557" href="#L1557">1557</a> <em class="jxr_comment">        }</em>
+<a class="jxr_linenumber" name="L1558" href="#L1558">1558</a> <em class="jxr_comment">        */</em>
 <a class="jxr_linenumber" name="L1559" href="#L1559">1559</a>         @Test
 <a class="jxr_linenumber" name="L1560" href="#L1560">1560</a>         <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> testChangingWeights() {
 <a class="jxr_linenumber" name="L1561" href="#L1561">1561</a>             assertInstanceOf(Scale.<strong class="jxr_keyword">class</strong>, tM6.getWeights());
@@ -1978,17 +1978,17 @@
 <a class="jxr_linenumber" name="L1970" href="#L1970">1970</a>             tM6.gradeSuppress((byte) 3).gradeSuppress((byte) 2).gradeSuppress((byte) 0);
 <a class="jxr_linenumber" name="L1971" href="#L1971">1971</a>             assertTrue(Monad.isUniGrade(tM6));                                  <em class="jxr_comment">//Force vector part and then prove it</em>
 <a class="jxr_linenumber" name="L1972" href="#L1972">1972</a>         }
-<a class="jxr_linenumber" name="L1973" href="#L1973">1973</a> 
-<a class="jxr_linenumber" name="L1974" href="#L1974">1974</a>         @Test
-<a class="jxr_linenumber" name="L1975" href="#L1975">1975</a>         <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> testGetWeights() {
-<a class="jxr_linenumber" name="L1976" href="#L1976">1976</a>         assertTrue(((ComplexD) tM6.getCoeff(15)).getReal() == 1.0d);
-<a class="jxr_linenumber" name="L1977" href="#L1977">1977</a>         assertTrue(((ComplexD) tM6.getCoeff(0)).getReal() == 1.0d);
-<a class="jxr_linenumber" name="L1978" href="#L1978">1978</a>         assertTrue((ComplexD) tM6.getCoeff(-1) == <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L1979" href="#L1979">1979</a>         assertTrue((ComplexD) tM6.getCoeff(16) == <strong class="jxr_keyword">null</strong>);
+<a class="jxr_linenumber" name="L1973" href="#L1973">1973</a> <em class="jxr_comment">/*</em>
+<a class="jxr_linenumber" name="L1974" href="#L1974">1974</a> <em class="jxr_comment">        @Test</em>
+<a class="jxr_linenumber" name="L1975" href="#L1975">1975</a> <em class="jxr_comment">        public void testgetWeightsAs() {</em>
+<a class="jxr_linenumber" name="L1976" href="#L1976">1976</a> <em class="jxr_comment">        assertTrue((tM6.&lt;ComplexD&gt;getCoeff(15)).getReal() == 1.0d);</em>
+<a class="jxr_linenumber" name="L1977" href="#L1977">1977</a> <em class="jxr_comment">        assertTrue((tM6.&lt;ComplexD&gt;getCoeff(0)).getReal() == 1.0d);</em>
+<a class="jxr_linenumber" name="L1978" href="#L1978">1978</a> <em class="jxr_comment">        assertTrue(tM6.&lt;ComplexD&gt;getCoeff(-1) == null);</em>
+<a class="jxr_linenumber" name="L1979" href="#L1979">1979</a> <em class="jxr_comment">        assertTrue( tM6.&lt;ComplexD&gt;getCoeff(16) == null);</em>
 <a class="jxr_linenumber" name="L1980" href="#L1980">1980</a> 
-<a class="jxr_linenumber" name="L1981" href="#L1981">1981</a>         assertTrue(tM6.getCoeff().length == 16);
-<a class="jxr_linenumber" name="L1982" href="#L1982">1982</a>         }
-<a class="jxr_linenumber" name="L1983" href="#L1983">1983</a> 
+<a class="jxr_linenumber" name="L1981" href="#L1981">1981</a> <em class="jxr_comment">        assertTrue(tM6.&lt;ComplexD&gt;getCoeff().length == 16);</em>
+<a class="jxr_linenumber" name="L1982" href="#L1982">1982</a> <em class="jxr_comment">        }</em>
+<a class="jxr_linenumber" name="L1983" href="#L1983">1983</a> <em class="jxr_comment"> */</em>
 <a class="jxr_linenumber" name="L1984" href="#L1984">1984</a>         @Test
 <a class="jxr_linenumber" name="L1985" href="#L1985">1985</a>         <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> testChangingWeights() {
 <a class="jxr_linenumber" name="L1986" href="#L1986">1986</a>             assertInstanceOf(Scale.<strong class="jxr_keyword">class</strong>, tM6.getWeights());

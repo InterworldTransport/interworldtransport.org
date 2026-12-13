@@ -180,7 +180,7 @@ public class Nyad implements Modal {
 <span class="fc" id="L180">					pT.monadInAlgebraStream(y).anyMatch(pTm -&gt; 	// Pick a monad in pT using the algebra and find anyMatch of</span>
 <span class="fc" id="L181">						pN.monadInAlgebraStream(y).anyMatch(pNm -&gt; 		// Pick a monad in pN using the algebra and find anyMatch of</span>
 <span class="pc bpc" id="L182" title="1 of 2 branches missed.">							Monad.isUnitMatch(pNm, pTm) | !pN.has(y)		// The two monads being unit matches or pT's being a dangler</span>
-								)));
+<span class="fc" id="L183">								)));</span>
 													// Any monad in pN not chosen for a check is a known dangler. No need to check it.
 													// Any unit match for monads sharing an algebra suffices, so two nyads with 
 													// two monads in the same algebra with different units will pass weak matching
@@ -291,12 +291,12 @@ public class Nyad implements Modal {
 <span class="fc bfc" id="L291" title="All 2 branches covered.">		if (pCopy)</span>
 <span class="fc" id="L292">			pN.monadStream().forEach(x -&gt; {</span>
 <span class="fc" id="L293">				try {appendACopy(x);} </span>
-<span class="pc" id="L294">				catch (CladosNyadException e) {throw new IllegalArgumentException(&quot;Nyad copied changed during construction.&quot;);}</span>
+<span class="nc" id="L294">				catch (CladosNyadException e) {throw new IllegalArgumentException(&quot;Nyad copied changed during construction.&quot;);}</span>
 <span class="fc" id="L295">			});</span>
 		else 
 <span class="fc" id="L297">			pN.monadStream().forEach(x -&gt; {</span>
 <span class="fc" id="L298">				try {append(x);} </span>
-<span class="pc" id="L299">				catch (CladosNyadException e) {throw new IllegalArgumentException(&quot;Nyad reused changed during construction.&quot;);}</span>
+<span class="nc" id="L299">				catch (CladosNyadException e) {throw new IllegalArgumentException(&quot;Nyad reused changed during construction.&quot;);}</span>
 <span class="fc" id="L300">			});</span>
 <span class="fc" id="L301">	}</span>
 
@@ -1322,7 +1322,7 @@ public class Nyad implements Modal {
 <span class="fc bfc" id="L1322" title="All 2 branches covered.">		} else if (monadList.size() == algebraList.size()) {	//Multiple monads and just as many algebras</span>
 <span class="fc" id="L1323">			jFlag = true;										//ARE juxtapositions</span>
 <span class="fc" id="L1324">			compositionFlag = false;							//and never compositions.</span>
-		} else {												//Monads outnumber Algebras and more than one of each, so...
+<span class="fc" id="L1325">		} else {												//Monads outnumber Algebras and more than one of each, so...</span>
 <span class="fc" id="L1326">			jFlag = false;										//it is NOT a juxtaposition</span>
 <span class="fc" id="L1327">			compositionFlag = false;							//and NOT a composition. (Mixed Case)</span>
 		}
@@ -1395,4 +1395,4 @@ public class Nyad implements Modal {
 <span class="fc" id="L1395">		return false;</span>
 	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

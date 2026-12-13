@@ -100,7 +100,7 @@ public final class Algebra implements Comparable&lt;Algebra&gt; {
 <span class="fc bfc" id="L100" title="All 2 branches covered.">			for (int j=0; j&lt;pPScalar.rank(); j++)	</span>
 <span class="fc" id="L101">				charSig.append(&quot;0&quot;);						//Default to degeneracy</span>
 <span class="fc" id="L102">			return new Algebra(	&quot;&quot;, 					//nameless</span>
-								new Foot(&quot;&quot;), 			//nameless
+<span class="fc" id="L103">								new Foot(&quot;&quot;), 			//nameless</span>
 <span class="fc" id="L104">								charSig.toString());			//k-blades will exist, but only barely</span>
 		}
 																//Blade and context algebra exist. Now find relevant signature part.		
@@ -224,9 +224,9 @@ public final class Algebra implements Comparable&lt;Algebra&gt; {
 	public Algebra(String pNewName, Foot pF, String pSig)
 			throws BadSignatureException {
 <span class="fc" id="L226">		this(	pNewName, </span>
-				pF, 
+<span class="fc" id="L227">				pF, </span>
 <span class="fc" id="L228">				GBuilder.createGProduct(	GCache.INSTANCE.findBasis((byte) pSig.length()),</span>
-											pSig));
+<span class="fc" id="L229">											pSig));</span>
 <span class="fc" id="L230">		GCache.INSTANCE.appendBasis(gBasis);</span>
 <span class="fc" id="L231">		GCache.INSTANCE.appendGProduct(gProduct);</span>
 <span class="fc" id="L232">	}</span>
@@ -262,7 +262,7 @@ public final class Algebra implements Comparable&lt;Algebra&gt; {
 <span class="fc" id="L262">				GBuilder.createFoot(		pFootName, </span>
 <span class="fc" id="L263">											pF.getCardinalString()),</span>
 <span class="fc" id="L264">				GBuilder.createGProduct(	GCache.INSTANCE.findBasis((byte) pSig.length()),</span>
-											pSig));
+<span class="fc" id="L265">											pSig));</span>
 <span class="fc" id="L266">		GCache.INSTANCE.appendBasis(gBasis);</span>
 <span class="fc" id="L267">		GCache.INSTANCE.appendGProduct(gProduct);</span>
 <span class="fc" id="L268">	}</span>
@@ -423,4 +423,4 @@ public final class Algebra implements Comparable&lt;Algebra&gt; {
 <span class="fc" id="L423">		gBasis = pGP.getBasis();</span>
 <span class="fc" id="L424">	}</span>
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

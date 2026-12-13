@@ -509,7 +509,7 @@ public class GExporter {
 <span class="fc" id="L509">			.append(&quot;cardinal=\&quot;&quot;+pS.getCardinal().getUnit()+&quot;\&quot;&gt;\n&quot;);</span>
 
 <span class="fc" id="L511">		pS.getBasis().bladeStream().forEach(blade -&gt; {</span>
-<span class="fc" id="L512">			rB	.append(indent+&quot;\t&quot;)</span>
+<span class="fc" id="L512">			rB	.append(indent+&quot;\t\t&quot;)</span>
 <span class="fc" id="L513">				.append(&quot;&lt;Pair bitKey=\&quot;0b&quot;);</span>
 <span class="fc" id="L514">			int pad = blade.maxGen - Integer.toBinaryString(blade.bitKey()).length();</span>
 <span class="fc bfc" id="L515" title="All 2 branches covered.">			while (pad&gt;0) {</span>
@@ -541,7 +541,7 @@ public class GExporter {
 			}
 <span class="fc" id="L542">			rB	.append(&quot;\&quot; /&gt;\n&quot;);</span>
 <span class="fc" id="L543">		});</span>
-<span class="fc" id="L544">		rB	.append(indent)</span>
+<span class="fc" id="L544">		rB	.append(indent+&quot;\t&quot;)</span>
 <span class="fc" id="L545">			.append(&quot;&lt;/Scale&gt;\n&quot;);</span>
 <span class="fc" id="L546">		return rB.toString();</span>
 	}
@@ -711,14 +711,39 @@ public class GExporter {
 <span class="nc" id="L711">		rB	.append(GExporter.toXMLString(pC.getAlgebra(false), &quot;\t&quot;));</span>
 
 <span class="nc" id="L713">		pC.bladeStream().forEach(blade -&gt; {</span>
-<span class="nc" id="L714">			rB	.append(&quot;\t&quot;).append(&quot;&lt;OuterMap&gt;\n&quot;);</span>
+<span class="nc" id="L714">			rB	.append(&quot;\t&quot;).append(&quot;&lt;Map&gt;\n&quot;);</span>
 <span class="nc" id="L715">			rB	.append(&quot;\t&quot;).append(GExporter.toXMLString(blade, &quot;\t&quot;));</span>
 <span class="nc" id="L716">			rB	.append(&quot;\t&quot;).append(GExporter.toXMLString(pC.getScale(blade), &quot;\t&quot;));</span>
-<span class="nc" id="L717">			rB	.append(&quot;\t&quot;).append(&quot;&lt;/OuterMap&gt;\n&quot;);</span>
+<span class="nc" id="L717">			rB	.append(&quot;\t&quot;).append(&quot;&lt;/Map&gt;\n&quot;);</span>
 <span class="nc" id="L718">		});</span>
 
 <span class="nc" id="L720">		rB	.append(&quot;&lt;/Connection&gt;\n&quot;);</span>
 <span class="nc" id="L721">		return rB.toString();</span>
 	}
+
+	/**
+	 * Display shorter XML string that represents the Connection and all its internal details
+	 * &lt;br&gt;&lt;br&gt;
+	 * @param pC The Connection to be exported as XML
+	 * @return String XML output of the offered Connection
+	 */
+	public final static String toXMLString(Connection&lt;?&gt; pC) {
+		
+<span class="nc" id="L732">		StringBuilder rB = new StringBuilder(&quot;&lt;Connection  mode=\&quot;&quot;+pC.getMode());</span>
+<span class="nc" id="L733">		rB	.append(&quot;\&quot; cardinal=\&quot;&quot;+pC.getCardinal().getUnit()+&quot;\&quot;&gt;\n&quot;);</span>
+
+		//rB	.append(GExporter.toXMLString(pC.getAlgebra(true), &quot;\t&quot;));
+		//rB	.append(GExporter.toXMLString(pC.getAlgebra(false), &quot;\t&quot;));
+
+<span class="nc" id="L738">		pC.bladeStream().forEach(blade -&gt; {</span>
+<span class="nc" id="L739">			rB	.append(&quot;\t&quot;).append(&quot;&lt;Map&gt;\n&quot;);</span>
+<span class="nc" id="L740">			rB	.append(&quot;\t&quot;).append(GExporter.toXMLString(blade, &quot;\t&quot;));</span>
+<span class="nc" id="L741">			rB	.append(&quot;\t&quot;).append(GExporter.toXMLString(pC.getScale(blade), &quot;\t&quot;));</span>
+<span class="nc" id="L742">			rB	.append(&quot;\t&quot;).append(&quot;&lt;/Map&gt;\n&quot;);</span>
+<span class="nc" id="L743">		});</span>
+
+<span class="nc" id="L745">		rB	.append(&quot;&lt;/Connection&gt;\n&quot;);</span>
+<span class="nc" id="L746">		return rB.toString();</span>
+	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

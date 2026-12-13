@@ -554,7 +554,7 @@
 <a class="jxr_linenumber" name="L546" href="#L546">546</a> <em class="jxr_javadoccomment">	 */</em>
 <a class="jxr_linenumber" name="L547" href="#L547">547</a> 	<strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">static</strong> &lt;T <strong class="jxr_keyword">extends</strong> <a name="ProtoN" href="../../../org/interworldtransport/cladosF/ProtoN.html#ProtoN">ProtoN</a> &amp; <a name="Field" href="../../../org/interworldtransport/cladosF/Field.html#Field">Field</a> &amp; Normalizable&gt; <a name="Monad" href="../../../org/interworldtransport/cladosG/Monad.html#Monad">Monad</a> pscalarOfMonad(<a name="Monad" href="../../../org/interworldtransport/cladosG/Monad.html#Monad">Monad</a> pM) {
 <a class="jxr_linenumber" name="L548" href="#L548">548</a> 		Monad returnThis = GBuilder.copyOfMonad(pM, pM.getName()+<span class="jxr_string">"-PScalarOf"</span>);
-<a class="jxr_linenumber" name="L549" href="#L549">549</a> 		returnThis.scales = ((Scale&lt;T&gt;) GBuilder.copyOfScale(pM.getWeights()))
+<a class="jxr_linenumber" name="L549" href="#L549">549</a> 		returnThis.scales = (GBuilder	.copyOfScale(pM.getWeights()))
 <a class="jxr_linenumber" name="L550" href="#L550">550</a> 										.zeroAllButGrade((byte) (pM.getAlgebra().getGradeCount() - 1))
 <a class="jxr_linenumber" name="L551" href="#L551">551</a> 										.setPScalar(FBuilder.createONE(	pM.getMode(), 
 <a class="jxr_linenumber" name="L552" href="#L552">552</a> 																				pM.getWeights().getCardinal()));

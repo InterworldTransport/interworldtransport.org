@@ -161,7 +161,7 @@ public final class Basis implements CanonicalBasis, Comparable&lt;Basis&gt; {
 <span class="fc" id="L161">			newSet.addAll(set);</span>
 <span class="fc" id="L162">			sets.add(newSet);</span>
 <span class="fc" id="L163">			sets.add(set);</span>
-<span class="fc" id="L164">		}</span>
+		}
 <span class="fc" id="L165">		return sets;</span>
 	}
 
@@ -303,9 +303,9 @@ public final class Basis implements CanonicalBasis, Comparable&lt;Basis&gt; {
 <span class="fc" id="L303">						}); 													//keyIndexMap links a blade's bladeKey to its bladeIndex </span>
 																				//Useful for the Cayley table which stores bladeIndex values.
 <span class="fc" id="L305">					gradeList.add(getBladeCount() - 1); 						//Last entry is pscalar grade</span>
-<span class="fc" id="L306">				}</span>
+				}
 			}
-		} else {
+<span class="fc" id="L308">		} else {</span>
 <span class="fc" id="L309">			gradeCount = 1;</span>
 <span class="fc" id="L310">			gradeList = new ArrayList&lt;Integer&gt;(gradeCount);</span>
 <span class="fc" id="L311">			gradeList.add(Integer.valueOf(0));</span>
@@ -471,39 +471,37 @@ public final class Basis implements CanonicalBasis, Comparable&lt;Basis&gt; {
 	}
 
 	/**
-	 * Simple gettor method retrieves the Blade at the indexed position in the
-	 * Basis.
-	 * &lt;br&gt;
+	 * Simple gettor method retrieves the Blade at the indexed position in the Basis.
 	 * Note that a null can be returned from here if the index is out of range.
-	 * &lt;br&gt;
+	 * &lt;br&gt;&lt;br&gt;
 	 * @param p1 integer index
 	 * @return Blade at the indexed position.
 	 */
 	@Override
 	public Blade getSingleBlade(int p1) {
-<span class="fc bfc" id="L484" title="All 2 branches covered.">		if (this.validateBladeIndex(p1))</span>
-<span class="fc" id="L485">			return bladeList.get(p1);</span>
-<span class="fc" id="L486">		return null;</span>
+<span class="fc bfc" id="L482" title="All 2 branches covered.">		if (this.validateBladeIndex(p1))</span>
+<span class="fc" id="L483">			return bladeList.get(p1);</span>
+<span class="fc" id="L484">		return null;</span>
 	}
 
 	@Override
 	public IntStream gradeStream() {
-<span class="fc" id="L491">		return IntStream.rangeClosed(0, gradeCount - 1);</span>
+<span class="fc" id="L489">		return IntStream.rangeClosed(0, gradeCount - 1);</span>
 	}
 
 	@Override
 	public boolean hasBlade(Blade pB) {
-<span class="fc" id="L496">		return keyIndexMap.containsKey(pB.key());</span>
+<span class="fc" id="L494">		return keyIndexMap.containsKey(pB.key());</span>
 	}
 
 	@Override
 	public int hashCode() {
-<span class="fc" id="L501">		return (int) getGradeCount();</span>
+<span class="fc" id="L499">		return (int) getGradeCount();</span>
 	}
 
 	@Override
 	public LongStream keyStream() {
-<span class="fc" id="L506">		return bladeList.stream().mapToLong(blade -&gt; blade.key());</span>
+<span class="fc" id="L504">		return bladeList.stream().mapToLong(blade -&gt; blade.key());</span>
 	}
 
 	/**
@@ -516,7 +514,7 @@ public final class Basis implements CanonicalBasis, Comparable&lt;Basis&gt; {
 	 */
 	@Override
 	public final boolean validateBladeIndex(int pIn) {
-<span class="fc bfc" id="L519" title="All 4 branches covered.">		return (pIn &gt;= SCALARGRADE &amp; pIn &lt; getBladeCount());</span>
+<span class="fc bfc" id="L517" title="All 4 branches covered.">		return (pIn &gt;= SCALARGRADE &amp; pIn &lt; getBladeCount());</span>
 	}
 
 	/**
@@ -529,7 +527,7 @@ public final class Basis implements CanonicalBasis, Comparable&lt;Basis&gt; {
 	 */
 	@Override
 	public final boolean validateGradeIndex(int pIn) {
-<span class="pc bpc" id="L532" title="1 of 4 branches missed.">		return (pIn &gt;= SCALARGRADE &amp; pIn &lt; getGradeCount());</span>
+<span class="pc bpc" id="L530" title="1 of 4 branches missed.">		return (pIn &gt;= SCALARGRADE &amp; pIn &lt; getGradeCount());</span>
 	}
 
 	/**
@@ -541,7 +539,7 @@ public final class Basis implements CanonicalBasis, Comparable&lt;Basis&gt; {
 	 */
 	@Override
 	public int compareTo(Basis pIn) {
-<span class="nc bnc" id="L544" title="All 4 branches missed.">		return (getGradeCount() &lt; pIn.getGradeCount()) ? -1 : (getGradeCount() &gt; pIn.getGradeCount() ? 1 : 0);</span>
+<span class="nc bnc" id="L542" title="All 4 branches missed.">		return (getGradeCount() &lt; pIn.getGradeCount()) ? -1 : (getGradeCount() &gt; pIn.getGradeCount() ? 1 : 0);</span>
 	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

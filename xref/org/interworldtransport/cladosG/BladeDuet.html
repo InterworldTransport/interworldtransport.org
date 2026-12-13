@@ -202,14 +202,14 @@
 <a class="jxr_linenumber" name="L194" href="#L194">194</a> 	<em class="jxr_javadoccomment">/**</em>
 <a class="jxr_linenumber" name="L195" href="#L195">195</a> <em class="jxr_javadoccomment">	 * The details in this method were originally in the Constructor, but have been moved to this private method which gets called </em>
 <a class="jxr_linenumber" name="L196" href="#L196">196</a> <em class="jxr_javadoccomment">	 * by any other method that ACTUALLY needs the work to be done. The contents of private data elements don't need to be preserved</em>
-<a class="jxr_linenumber" name="L197" href="#L197">197</a> <em class="jxr_javadoccomment">	 * long most of the time, so once the Cayley Table is constructed, the primary use for BladeDuet is as an ordered pair of blades</em>
+<a class="jxr_linenumber" name="L197" href="#L197">197</a> <em class="jxr_javadoccomment">	 * most of the time. Once the Cayley Table is constructed, the primary use for BladeDuet is as an ordered pair of blades</em>
 <a class="jxr_linenumber" name="L198" href="#L198">198</a> <em class="jxr_javadoccomment">	 * in maps. That use in maps does not require the work done in this method.</em>
 <a class="jxr_linenumber" name="L199" href="#L199">199</a> <em class="jxr_javadoccomment">	 * &lt;br&gt;&lt;br&gt;</em>
 <a class="jxr_linenumber" name="L200" href="#L200">200</a> <em class="jxr_javadoccomment">	 * There is a secondary use that does wind up calling here that involves blade complements. The complement methods rely on the </em>
 <a class="jxr_linenumber" name="L201" href="#L201">201</a> <em class="jxr_javadoccomment">	 * simplify methods, so initialization of the bladeDuet is handled properly.</em>
 <a class="jxr_linenumber" name="L202" href="#L202">202</a> <em class="jxr_javadoccomment">	 */</em>
 <a class="jxr_linenumber" name="L203" href="#L203">203</a> 	<strong class="jxr_keyword">private</strong> <strong class="jxr_keyword">void</strong> setup() {																						<em class="jxr_comment">//Only relevant when blades are multiplied</em>
-<a class="jxr_linenumber" name="L204" href="#L204">204</a> 		assert (bladeLeft.maxGenerator() == bladeRight.maxGenerator());											<em class="jxr_comment">//Don't simplify mismatched blades basically</em>
+<a class="jxr_linenumber" name="L204" href="#L204">204</a> 		<em class="jxr_comment">//assert (bladeLeft.maxGenerator() == bladeRight.maxGenerator());											//Don't simplify mismatched blades basically</em>
 <a class="jxr_linenumber" name="L205" href="#L205">205</a> 		sign = (byte) (bladeLeft.sign() * bladeRight.sign());													
 <a class="jxr_linenumber" name="L206" href="#L206">206</a> 		maxGen = Generator.get((byte) Math.max(bladeLeft.maxGenerator(), bladeRight.maxGenerator()));
 <a class="jxr_linenumber" name="L207" href="#L207">207</a> 

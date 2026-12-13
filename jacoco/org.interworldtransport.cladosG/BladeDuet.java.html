@@ -44,7 +44,7 @@ import java.util.Collections;
  * @version 2.0
  * @author Dr Alfred W Differ
  */
-<span class="fc" id="L47">public final class BladeDuet implements Comparable&lt;BladeDuet&gt;{</span>
+public final class BladeDuet implements Comparable&lt;BladeDuet&gt;{
 
 	/**
 	 * This method takes the set of generators in the offered blade and returns a blade with a set of generators that 
@@ -187,21 +187,21 @@ import java.util.Collections;
 <span class="nc bnc" id="L187" title="All 2 branches missed.">		if (obj == null)						return false;</span>
 <span class="nc bnc" id="L188" title="All 2 branches missed.">		if (! (obj instanceof BladeDuet)) 		return false;</span>
 
-<span class="nc bnc" id="L190" title="All 4 branches missed.">		return 		this.bladeLeft  == ((BladeDuet) obj).bladeLeft </span>
-				&amp; 	this.bladeRight == ((BladeDuet) obj).bladeRight;
+<span class="nc bnc" id="L190" title="All 2 branches missed.">		return 		this.bladeLeft  == ((BladeDuet) obj).bladeLeft </span>
+<span class="nc bnc" id="L191" title="All 2 branches missed.">				&amp; 	this.bladeRight == ((BladeDuet) obj).bladeRight;</span>
 	}
 
 	/**
 	 * The details in this method were originally in the Constructor, but have been moved to this private method which gets called 
 	 * by any other method that ACTUALLY needs the work to be done. The contents of private data elements don't need to be preserved
-	 * long most of the time, so once the Cayley Table is constructed, the primary use for BladeDuet is as an ordered pair of blades
+	 * most of the time. Once the Cayley Table is constructed, the primary use for BladeDuet is as an ordered pair of blades
 	 * in maps. That use in maps does not require the work done in this method.
 	 * &lt;br&gt;&lt;br&gt;
 	 * There is a secondary use that does wind up calling here that involves blade complements. The complement methods rely on the 
 	 * simplify methods, so initialization of the bladeDuet is handled properly.
 	 */
 	private void setup() {																						//Only relevant when blades are multiplied
-<span class="fc bfc" id="L204" title="All 2 branches covered.">		assert (bladeLeft.maxGenerator() == bladeRight.maxGenerator());											//Don't simplify mismatched blades basically</span>
+		//assert (bladeLeft.maxGenerator() == bladeRight.maxGenerator());											//Don't simplify mismatched blades basically
 <span class="fc" id="L205">		sign = (byte) (bladeLeft.sign() * bladeRight.sign());													</span>
 <span class="fc" id="L206">		maxGen = Generator.get((byte) Math.max(bladeLeft.maxGenerator(), bladeRight.maxGenerator()));</span>
 
@@ -341,9 +341,9 @@ import java.util.Collections;
 <span class="fc" id="L341">					sign *= (byte) -1;</span>
 <span class="fc" id="L342">					Collections.swap(bladeDuet, found, refer);</span>
 				}
-<span class="fc" id="L344">			}</span>
+			}
 		}
 <span class="fc" id="L346">		return returnIt.setSign(sign);</span>
 	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

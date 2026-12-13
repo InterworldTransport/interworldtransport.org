@@ -323,7 +323,7 @@ public class Monad implements Modal, Unitized {
 	 */
 	public static Monad projectReference(Monad pLeft, Monad pRight) {
 
-		//Scale&lt;?&gt; tempRightWeights = pRight.getWeights();
+		//Scale&lt;T&gt; tempRightWeights = pRight.getWeights();
 		//Algebra tempLeftAlg = pLeft.getAlgebra();
 		//Basis tempLeftBasis = tempLeftAlg.getGBasis();
 		//Scale&lt;T&gt; newRightScale = new Scale&lt;&gt;(pRight.getMode(), tempLeftBasis, tempRightWeights.getCardinal());
@@ -392,7 +392,7 @@ public class Monad implements Modal, Unitized {
 <span class="fc" id="L392">	public Monad(Monad pM) {</span>
 <span class="fc" id="L393">		setName(pM.getName());</span>
 <span class="fc" id="L394">		setAlgebra(pM.getAlgebra());</span>
-<span class="fc" id="L395">		scales = new Scale&lt;&gt;((Scale&lt;?&gt;) pM.getWeights());</span>
+<span class="fc" id="L395">		scales = new Scale&lt;&gt;(pM.getWeights());</span>
 <span class="fc" id="L396">		setGradeKey();</span>
 <span class="fc" id="L397">	}</span>
 
@@ -433,10 +433,10 @@ public class Monad implements Modal, Unitized {
 															T pF)
 			throws BadSignatureException, CladosMonadException {
 <span class="fc" id="L435">		this(	pMonadName, </span>
-				pAlgebraName,
+<span class="fc" id="L436">				pAlgebraName,</span>
 <span class="fc" id="L437">				GBuilder.createFootLike(pFootName, pF), </span>
-				pSig, 
-				pF);		//Defer to constructor #4
+<span class="fc" id="L438">				pSig, </span>
+<span class="fc" id="L439">				pF);		//Defer to constructor #4</span>
 <span class="fc" id="L440">	}</span>
 
 	/**
@@ -456,12 +456,12 @@ public class Monad implements Modal, Unitized {
 	 *                                 could involve null coefficients or a
 	 *                                 coefficient array of the wrong size.
 	 */
-	public &lt;T extends ProtoN &amp; Field &amp; Normalizable&gt; Monad(	String pMonadName, 
+<span class="fc" id="L459">	public &lt;T extends ProtoN &amp; Field &amp; Normalizable&gt; Monad(	String pMonadName, </span>
 															String pAlgebraName,
 															Foot pFoot, 
 															String pSig, 
 															T pF)
-<span class="fc" id="L464">			throws BadSignatureException, CladosMonadException {</span>
+			throws BadSignatureException, CladosMonadException {
 <span class="fc" id="L465">		setName(pMonadName);</span>
 <span class="fc" id="L466">		setAlgebra(GBuilder.createAlgebraWithFoot(pFoot, pAlgebraName, pSig));</span>
 
@@ -516,10 +516,10 @@ public class Monad implements Modal, Unitized {
 															String pSpecial)
 			throws BadSignatureException, CladosMonadException {
 <span class="fc" id="L518">		this(	pMonadName, </span>
-				pAlgebraName, 
+<span class="fc" id="L519">				pAlgebraName, </span>
 <span class="fc" id="L520">				GBuilder.createFootLike(pFootName, pF), </span>
-				pSig, 
-				pF);	//Defer to Constructor #4
+<span class="fc" id="L521">				pSig, </span>
+<span class="fc" id="L522">				pF);	//Defer to Constructor #4</span>
 						// Default ZERO Monad is complete. 
 						// Now handle the special cases.
 <span class="fc bfc" id="L525" title="All 2 branches covered.">		if (MONAD_SPECIAL_CASES.contains(pSpecial)) {</span>
@@ -563,8 +563,8 @@ public class Monad implements Modal, Unitized {
 <span class="fc" id="L563">							((ComplexF) scales.getPScalar()).setReal(MINUS_ONE_F);</span>
 							break;
 						}
-					}
-<span class="fc" id="L567">				}</span>
+<span class="fc" id="L566">					}</span>
+				}
 				case REALD -&gt; {
 <span class="pc bpc" id="L569" title="1 of 5 branches missed.">					switch (pSpecial) {</span>
 						case &quot;Unit Scalar&quot; -&gt; {
@@ -583,8 +583,8 @@ public class Monad implements Modal, Unitized {
 <span class="fc" id="L583">							((RealD) scales.getPScalar()).setReal(MINUS_ONE_F);</span>
 							break;
 						}
-					}
-<span class="fc" id="L587">				}</span>
+<span class="fc" id="L586">					}</span>
+				}
 				case REALF -&gt; {
 <span class="pc bpc" id="L589" title="1 of 5 branches missed.">					switch (pSpecial) {</span>
 						case &quot;Unit Scalar&quot; -&gt; {
@@ -632,8 +632,8 @@ public class Monad implements Modal, Unitized {
 <span class="fc" id="L632">				GBuilder.createAlgebraWithFootGP(</span>
 <span class="fc" id="L633">										GBuilder.createFoot(pFootName, pScale.getCardinal().getUnit()), </span>
 <span class="fc" id="L634">										GBuilder.createGProduct(Optional.ofNullable(pScale.getBasis()), pSig),</span>
-										pAlgebraName), 
-				pScale);				//Defer to constructor #7 safely
+<span class="fc" id="L635">										pAlgebraName), </span>
+<span class="fc" id="L636">				pScale);				//Defer to constructor #7 safely</span>
 										//because pScale's Basis was used building Algebra.
 <span class="fc" id="L638">	}</span>
 
@@ -676,9 +676,9 @@ public class Monad implements Modal, Unitized {
 <span class="fc" id="L676">		pM.bladesNotZeroStream().forEach(blade -&gt; {</span>
 			try {										//but their Scales don't realize that and we have
 <span class="fc" id="L678">				scales.get(blade).add(pM.scales.get(blade));</span>
-<span class="nc" id="L679">			} catch (FieldBinaryException e) {			//to check again because weights are mutable.</span>
+<span class="pc" id="L679">			} catch (FieldBinaryException e) {			//to check again because weights are mutable.</span>
 <span class="nc" id="L680">				throw new IllegalArgumentException(&quot;Can't add when cardinals don't match.&quot;);</span>
-<span class="fc" id="L681">			}</span>
+			}
 <span class="fc" id="L682">		});</span>
 <span class="fc" id="L683">		setGradeKey();</span>
 <span class="fc" id="L684">		return this;</span>
@@ -827,9 +827,9 @@ public class Monad implements Modal, Unitized {
 	 * @param &lt;T&gt; ProtoN number from CladosF without the interfaces this time.
 	 * @return ProtoN[]
 	 */
-	public &lt;T extends ProtoN &amp; Field &amp; Normalizable&gt; T[] getCoeff() {
-<span class="fc" id="L831">		return (T[]) scales.getNumbers();</span>
-	}
+	//public &lt;T extends ProtoN &amp; Field &amp; Normalizable&gt; T[] getCoeff() {
+	//	return (T[]) scales.getNumbers();
+	//}
 
 	/**
 	 * Return a field Coefficient for this Monad. These coefficients are the
@@ -854,9 +854,9 @@ public class Monad implements Modal, Unitized {
 	 * @return ProtoN
 	 */
 	public &lt;T extends ProtoN &amp; Field &amp; Normalizable&gt; T getCoeff(int i) {
-<span class="fc bfc" id="L857" title="All 2 branches covered.">		if (getAlgebra().getBasis().validateBladeIndex(i))</span>
-<span class="fc" id="L858">			return (T) scales.getNumbers()[i];</span>
-<span class="fc" id="L859">		return null;</span>
+<span class="nc bnc" id="L857" title="All 2 branches missed.">		if (getAlgebra().getBasis().validateBladeIndex(i))</span>
+<span class="nc" id="L858">			return (T) scales.getNumbers()[i];</span>
+<span class="nc" id="L859">		return null;</span>
 	}
 
 	/**
@@ -916,8 +916,24 @@ public class Monad implements Modal, Unitized {
 	 * &lt;br&gt;&lt;br&gt;
 	 * @return Scale of Blades and ProtoN children. This is the 'coefficients' object.
 	 */
-	public Scale&lt;?&gt; getWeights() {
-<span class="fc" id="L920">		return scales;</span>
+	//public Scale&lt;?&gt; getWeights() {
+	//	return scales;
+	//}
+
+	/**
+	 * This method returns the map relating basis blades to coefficients.
+	 * &lt;br&gt;&lt;br&gt;
+	 * Typed accessor for the monad's Scale. This one avoids repeated unchecked casts at call sites.&lt;br&gt;
+	 * If one knows/does not know the concrete ProtoN numeric type of the Monad, this method is called like &lt;br&gt;
+	 * 1. monad.&amp;lt;ProtoN child type&amp;gt;getWeightsAs()&lt;br&gt;
+	 * 2. monad.getWeightsAs()
+	 * &lt;br&gt;&lt;br&gt;
+	 * @param &lt;T&gt; ProtoN child type used by the caller
+	 * @return Scale typed to the caller's numeric type (unchecked cast)
+	 */
+	//@SuppressWarnings(&quot;unchecked&quot;)
+	public &lt;T extends ProtoN &amp; Field &amp; Normalizable&gt; Scale&lt;T&gt; getWeights() {
+<span class="fc" id="L936">		return (Scale&lt;T&gt;) scales;</span>
 	}
 
 	/**
@@ -927,7 +943,7 @@ public class Monad implements Modal, Unitized {
 	 * @return boolean
 	 */
 	public boolean getSparseFlag() {
-<span class="fc" id="L930">		return sparseFlag;</span>
+<span class="fc" id="L946">		return sparseFlag;</span>
 	}
 
 	/**
@@ -937,11 +953,11 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad but in practice it will always be a child of MonadAbtract
 	 */
 	public Monad gradePart(byte pGrade) {
-<span class="fc bfc" id="L940" title="All 6 branches covered.">		if (pGrade &gt;= getAlgebra().getGradeCount() | pGrade &lt; 0)</span>
-<span class="fc" id="L941">			return this;</span>
-<span class="fc" id="L942">		scales.zeroAllButGrade(pGrade);</span>
-<span class="fc" id="L943">		setGradeKey();</span>
-<span class="fc" id="L944">		return this;</span>
+<span class="fc bfc" id="L956" title="All 6 branches covered.">		if (pGrade &gt;= getAlgebra().getGradeCount() | pGrade &lt; 0)</span>
+<span class="fc" id="L957">			return this;</span>
+<span class="fc" id="L958">		scales.zeroAllButGrade(pGrade);</span>
+<span class="fc" id="L959">		setGradeKey();</span>
+<span class="fc" id="L960">		return this;</span>
 	}
 
 	/**
@@ -951,7 +967,7 @@ public class Monad implements Modal, Unitized {
 	 * @return Integer stream ranging through all the grades of the algebra
 	 */
 	public IntStream gradeStream() {
-<span class="fc" id="L954">		return IntStream.range(0, getAlgebra().getGradeCount());</span>
+<span class="fc" id="L970">		return IntStream.range(0, getAlgebra().getGradeCount());</span>
 	}
 
 	/**
@@ -961,11 +977,11 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad but in practice it will always be a child of MonadAbtract
 	 */
 	public Monad gradeSuppress(byte pGrade) {
-<span class="fc bfc" id="L964" title="All 6 branches covered.">		if (pGrade &lt; 0 | pGrade &gt;= getAlgebra().getGradeCount())</span>
-<span class="fc" id="L965">			return this;</span>
-<span class="fc" id="L966">		scales.zeroAtGrade(pGrade);</span>
-<span class="fc" id="L967">		setGradeKey();</span>
-<span class="fc" id="L968">		return this;</span>
+<span class="fc bfc" id="L980" title="All 6 branches covered.">		if (pGrade &lt; 0 | pGrade &gt;= getAlgebra().getGradeCount())</span>
+<span class="fc" id="L981">			return this;</span>
+<span class="fc" id="L982">		scales.zeroAtGrade(pGrade);</span>
+<span class="fc" id="L983">		setGradeKey();</span>
+<span class="fc" id="L984">		return this;</span>
 	}
 
 	/**
@@ -974,8 +990,8 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad after the main involution is complete.
 	 */
 	public Monad mainInvolution() {
-<span class="fc" id="L977">		scales.conjugateShirokov(1);</span>
-<span class="fc" id="L978">		return this;</span>
+<span class="fc" id="L993">		scales.conjugateShirokov(1);</span>
+<span class="fc" id="L994">		return this;</span>
 	}
 
 	/**
@@ -992,18 +1008,18 @@ public class Monad implements Modal, Unitized {
 	 * @return boolean
 	 */
 	public boolean isGEqual(Monad pM) {
-<span class="fc bfc" id="L995" title="All 2 branches covered.">		if (!Monad.isReferenceMatch(this, pM))</span>
-<span class="fc" id="L996">			return false;</span>
-<span class="pc bpc" id="L997" title="1 of 5 branches missed.">		switch (getMode()) {</span>
-<span class="fc" id="L998">			case COMPLEXD -&gt; {return bladeStream().allMatch(blade -&gt; </span>
-<span class="fc" id="L999">							ComplexD.isEqual((ComplexD) scales.get(blade), (ComplexD) pM.scales.get(blade)));}</span>
-<span class="fc" id="L1000">			case COMPLEXF -&gt; {return bladeStream().allMatch(blade -&gt; </span>
-<span class="fc" id="L1001">							ComplexF.isEqual((ComplexF) scales.get(blade), (ComplexF) pM.scales.get(blade)));}</span>
-<span class="fc" id="L1002">			case REALD -&gt; {return bladeStream().allMatch(blade -&gt; </span>
-<span class="fc" id="L1003">							RealD.isEqual((RealD) scales.get(blade), (RealD) pM.scales.get(blade)));}</span>
-<span class="fc" id="L1004">			case REALF -&gt; {return bladeStream().allMatch(blade -&gt; </span>
-<span class="fc" id="L1005">							RealF.isEqual((RealF) scales.get(blade), (RealF) pM.scales.get(blade)));}</span>
-<span class="nc" id="L1006">			default -&gt; {return false;}</span>
+<span class="fc bfc" id="L1011" title="All 2 branches covered.">		if (!Monad.isReferenceMatch(this, pM))</span>
+<span class="fc" id="L1012">			return false;</span>
+<span class="pc bpc" id="L1013" title="1 of 5 branches missed.">		switch (getMode()) {</span>
+<span class="fc" id="L1014">			case COMPLEXD -&gt; {return bladeStream().allMatch(blade -&gt; </span>
+<span class="fc" id="L1015">							ComplexD.isEqual((ComplexD) scales.get(blade), (ComplexD) pM.scales.get(blade)));}</span>
+<span class="fc" id="L1016">			case COMPLEXF -&gt; {return bladeStream().allMatch(blade -&gt; </span>
+<span class="fc" id="L1017">							ComplexF.isEqual((ComplexF) scales.get(blade), (ComplexF) pM.scales.get(blade)));}</span>
+<span class="fc" id="L1018">			case REALD -&gt; {return bladeStream().allMatch(blade -&gt; </span>
+<span class="fc" id="L1019">							RealD.isEqual((RealD) scales.get(blade), (RealD) pM.scales.get(blade)));}</span>
+<span class="fc" id="L1020">			case REALF -&gt; {return bladeStream().allMatch(blade -&gt; </span>
+<span class="fc" id="L1021">							RealF.isEqual((RealF) scales.get(blade), (RealF) pM.scales.get(blade)));}</span>
+<span class="nc" id="L1022">			default -&gt; {return false;}</span>
 		}
 	}
 
@@ -1028,7 +1044,7 @@ public class Monad implements Modal, Unitized {
 	 * @return ProtoN but in practice it is always a child of ProtoN
 	 */
 	public &lt;T extends ProtoN &amp; Field &amp; Normalizable&gt; T magnitude() {
-<span class="fc" id="L1031">		return (T) scales.modulusSum();</span>
+<span class="fc" id="L1047">		return (T) scales.modulusSum();</span>
 	}
 
 	/**
@@ -1039,11 +1055,11 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad (this one) returned after the operation
 	 */
 	public Monad commutator(Monad pM) {			
-<span class="fc bfc" id="L1042" title="All 2 branches covered.">		if (!isReferenceMatch(this, pM))		throw new IllegalArgumentException(&quot;Commutator fails reference match.&quot;);</span>
-<span class="fc" id="L1043">		Monad rightSide = (GBuilder.copyOfMonad(this)).multiplyRight(pM);</span>
-<span class="fc" id="L1044">		(this.multiplyLeft(pM)).subtract(rightSide);</span>
-<span class="fc" id="L1045">		setGradeKey();</span>
-<span class="fc" id="L1046">		return this;</span>
+<span class="fc bfc" id="L1058" title="All 2 branches covered.">		if (!isReferenceMatch(this, pM))		throw new IllegalArgumentException(&quot;Commutator fails reference match.&quot;);</span>
+<span class="fc" id="L1059">		Monad rightSide = (GBuilder.copyOfMonad(this)).multiplyRight(pM);</span>
+<span class="fc" id="L1060">		(this.multiplyLeft(pM)).subtract(rightSide);</span>
+<span class="fc" id="L1061">		setGradeKey();</span>
+<span class="fc" id="L1062">		return this;</span>
 	}
 
 	/**
@@ -1068,53 +1084,53 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad
 	 */
 	public &lt;T extends ProtoN &amp; Field &amp; Normalizable&gt; Monad multiplyLeft(Monad pM) {
-<span class="fc bfc" id="L1071" title="All 2 branches covered.">		if (!Monad.isReferenceMatch(this, pM))		throw new IllegalArgumentException(&quot;Left multiply fails reference match.&quot;);</span>
-<span class="fc" id="L1072">		GProduct GP = getAlgebra().getGP();</span>
-<span class="fc" id="L1073">		Scale&lt;T&gt; newScales = new Scale&lt;T&gt;(getMode(), getAlgebra().getBasis(), scales.getCardinal()).zeroAll();</span>
-<span class="fc bfc" id="L1074" title="All 2 branches covered.">		if (sparseFlag) {										//If grade coverage is sparse, multiply blades BY grades present</span>
-<span class="fc" id="L1075">			bladeOfGradesStream().forEach(blade0 -&gt; { 						//blade0's are in a single grade of THIS monad</span>
-<span class="fc" id="L1076">				pM.getWeights().bladesNotZeroStream().forEach(blade2 -&gt; { 												//blade2's are in ANY grade of the OTHER monad</span>
-<span class="fc" id="L1077">					Blade bMult = GP.getResult(blade2, blade0);															//the two blades determine the result blade</span>
+<span class="fc bfc" id="L1087" title="All 2 branches covered.">		if (!Monad.isReferenceMatch(this, pM))		throw new IllegalArgumentException(&quot;Left multiply fails reference match.&quot;);</span>
+<span class="fc" id="L1088">		GProduct GP = getAlgebra().getGP();</span>
+<span class="fc" id="L1089">		Scale&lt;T&gt; newScales = new Scale&lt;T&gt;(getMode(), getAlgebra().getBasis(), scales.getCardinal()).zeroAll();</span>
+<span class="fc bfc" id="L1090" title="All 2 branches covered.">		if (sparseFlag) {										//If grade coverage is sparse, multiply blades BY grades present</span>
+<span class="fc" id="L1091">			bladeOfGradesStream().forEach(blade0 -&gt; { 						//blade0's are in a single grade of THIS monad</span>
+<span class="fc" id="L1092">				pM.getWeights().bladesNotZeroStream().forEach(blade2 -&gt; { 												//blade2's are in ANY grade of the OTHER monad</span>
+<span class="fc" id="L1093">					Blade bMult = GP.getResult(blade2, blade0);															//the two blades determine the result blade</span>
 					try {
-<span class="pc bpc" id="L1079" title="1 of 5 branches missed.">						switch (getMode()) {					//get the number at the result blade and +/- it with the product of numbers at the two blades.</span>
-<span class="fc" id="L1080">							case COMPLEXD -&gt; newScales.get(bMult).add(ComplexD	.multiply((ComplexD) get(blade0), (ComplexD) pM.get(blade2))</span>
-<span class="fc" id="L1081">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
-<span class="fc" id="L1082">							case COMPLEXF -&gt; newScales.get(bMult).add(ComplexF	.multiply((ComplexF) get(blade0), (ComplexF) pM.get(blade2))</span>
-<span class="fc" id="L1083">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
-<span class="fc" id="L1084">							case REALD -&gt; 	 newScales.get(bMult).add(RealD		.multiply((RealD) get(blade0), (RealD) pM.get(blade2))</span>
-<span class="fc" id="L1085">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
-<span class="fc" id="L1086">							case REALF -&gt; 	 newScales.get(bMult).add(RealF		.multiply((RealF) get(blade0), (RealF) pM.get(blade2))</span>
-<span class="fc" id="L1087">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
-						}
-<span class="nc" id="L1089">					} catch (FieldBinaryException e) {			//Number reference match failures for multiply and add are caught here.</span>
-<span class="nc" id="L1090">						throw new IllegalArgumentException(&quot;Left multiply fails ProtoN reference match.&quot;);</span>
-<span class="fc" id="L1091">					}</span>
-<span class="fc" id="L1092">				});</span>
-<span class="fc" id="L1093">			});</span>
-		} else {												//If grade coverage is NOT sparse, multiply blades in order if non-zero. No gradeKey trickery.
-<span class="fc" id="L1095">			getWeights().bladesNotZeroStream().forEach(blade0 -&gt; {  													//blade0's are in ANY grade of THIS monad</span>
-<span class="fc" id="L1096">				pM.getWeights().bladesNotZeroStream().forEach(blade2 -&gt; {  												//blade2's are in ANY grade of the OTHER monad</span>
-<span class="fc" id="L1097">					Blade bMult = GP.getResult(blade2, blade0);															//the two blades determine the result blade</span>
-					try {
-<span class="pc bpc" id="L1099" title="1 of 5 branches missed.">						switch (getMode()) {					//get the number at the result blade and +/- it with the product of numbers at the two blades.</span>
-<span class="fc" id="L1100">							case COMPLEXD -&gt; newScales.get(bMult).add(ComplexD	.multiply((ComplexD) get(blade0), (ComplexD) pM.get(blade2))</span>
+<span class="pc bpc" id="L1095" title="1 of 5 branches missed.">						switch (getMode()) {					//get the number at the result blade and +/- it with the product of numbers at the two blades.</span>
+<span class="fc" id="L1096">							case COMPLEXD -&gt; newScales.get(bMult).add(ComplexD	.multiply(get(blade0), pM.get(blade2))</span>
+<span class="fc" id="L1097">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
+<span class="fc" id="L1098">							case COMPLEXF -&gt; newScales.get(bMult).add(ComplexF	.multiply(get(blade0), pM.get(blade2))</span>
+<span class="fc" id="L1099">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
+<span class="fc" id="L1100">							case REALD -&gt; 	 newScales.get(bMult).add(RealD		.multiply(get(blade0), pM.get(blade2))</span>
 <span class="fc" id="L1101">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
-<span class="fc" id="L1102">							case COMPLEXF -&gt; newScales.get(bMult).add(ComplexF	.multiply((ComplexF) get(blade0), (ComplexF) pM.get(blade2))</span>
+<span class="fc" id="L1102">							case REALF -&gt; 	 newScales.get(bMult).add(RealF		.multiply(get(blade0), pM.get(blade2))</span>
 <span class="fc" id="L1103">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
-<span class="fc" id="L1104">							case REALD -&gt; 	 newScales.get(bMult).add(RealD		.multiply((RealD) get(blade0), (RealD) pM.get(blade2))</span>
-<span class="fc" id="L1105">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
-<span class="fc" id="L1106">							case REALF -&gt; 	 newScales.get(bMult).add(RealF		.multiply((RealF) get(blade0), (RealF) pM.get(blade2))</span>
-<span class="fc" id="L1107">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
 						}
-<span class="nc" id="L1109">					} catch (FieldBinaryException e) {			//Number reference match failures for multiply and add are caught here.</span>
-<span class="nc" id="L1110">						throw new IllegalArgumentException(&quot;Left multiply fails ProtoN reference match.&quot;);</span>
-<span class="fc" id="L1111">					}</span>
-<span class="fc" id="L1112">				});</span>
-<span class="fc" id="L1113">			});</span>
+<span class="pc" id="L1105">					} catch (FieldBinaryException e) {			//Number reference match failures for multiply and add are caught here.</span>
+<span class="nc" id="L1106">						throw new IllegalArgumentException(&quot;Left multiply fails ProtoN reference match.&quot;);</span>
+					}
+<span class="fc" id="L1108">				});</span>
+<span class="fc" id="L1109">			});</span>
+<span class="fc" id="L1110">		} else {												//If grade coverage is NOT sparse, multiply blades in order if non-zero. No gradeKey trickery.</span>
+<span class="fc" id="L1111">			getWeights().bladesNotZeroStream().forEach(blade0 -&gt; {  													//blade0's are in ANY grade of THIS monad</span>
+<span class="fc" id="L1112">				pM.getWeights().bladesNotZeroStream().forEach(blade2 -&gt; { 												//blade2's are in ANY grade of the OTHER monad</span>
+<span class="fc" id="L1113">					Blade bMult = GP.getResult(blade2, blade0);															//the two blades determine the result blade</span>
+					try {
+<span class="pc bpc" id="L1115" title="1 of 5 branches missed.">						switch (getMode()) {					//get the number at the result blade and +/- it with the product of numbers at the two blades.</span>
+<span class="fc" id="L1116">							case COMPLEXD -&gt; newScales.get(bMult).add(ComplexD	.multiply(get(blade0), pM.get(blade2))</span>
+<span class="fc" id="L1117">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
+<span class="fc" id="L1118">							case COMPLEXF -&gt; newScales.get(bMult).add(ComplexF	.multiply(get(blade0), pM.get(blade2))</span>
+<span class="fc" id="L1119">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
+<span class="fc" id="L1120">							case REALD -&gt; 	 newScales.get(bMult).add(RealD		.multiply(get(blade0), pM.get(blade2))</span>
+<span class="fc" id="L1121">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
+<span class="fc" id="L1122">							case REALF -&gt; 	 newScales.get(bMult).add(RealF		.multiply(get(blade0), pM.get(blade2))</span>
+<span class="fc" id="L1123">																				.scale(GP.getSign(blade2, blade0)));	//here is the +/- decision</span>
+						}
+<span class="pc" id="L1125">					} catch (FieldBinaryException e) {			//Number reference match failures for multiply and add are caught here.</span>
+<span class="nc" id="L1126">						throw new IllegalArgumentException(&quot;Left multiply fails ProtoN reference match.&quot;);</span>
+					}
+<span class="fc" id="L1128">				});</span>
+<span class="fc" id="L1129">			});</span>
 		}
-<span class="fc" id="L1115">		scales = newScales;										//newScales has the correct map between blades and numbers to be the multiplication result</span>
-<span class="fc" id="L1116">		setGradeKey();											//Let the monad sift through its numbers to reset the keys.</span>
-<span class="fc" id="L1117">		return this;</span>
+<span class="fc" id="L1131">		scales = newScales;										//newScales has the correct map between blades and numbers to be the multiplication result</span>
+<span class="fc" id="L1132">		setGradeKey();											//Let the monad sift through its numbers to reset the keys.</span>
+<span class="fc" id="L1133">		return this;</span>
 	}
 
 	/**
@@ -1138,53 +1154,53 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad result after this monad is multiplied by the other.
 	 */
 	public &lt;T extends ProtoN &amp; Field &amp; Normalizable&gt; Monad multiplyRight(Monad pM) {
-<span class="fc bfc" id="L1141" title="All 2 branches covered.">		if (!isReferenceMatch(this, pM)) 			throw new IllegalArgumentException(&quot;Right multiply fails reference match.&quot;);</span>
-<span class="fc" id="L1142">		GProduct GP = getAlgebra().getGP();</span>
-<span class="fc" id="L1143">		Scale&lt;T&gt; newScales = new Scale&lt;T&gt;(getMode(), getAlgebra().getBasis(), scales.getCardinal()).zeroAll();</span>
-<span class="fc bfc" id="L1144" title="All 2 branches covered.">		if (sparseFlag) {										//If grade coverage is sparse, multiply blades BY grades present</span>
-<span class="fc" id="L1145">			bladeOfGradesStream().forEach(blade0 -&gt; { 							//blade0's are in a single grade of THIS monad</span>
-<span class="fc" id="L1146">				pM.getWeights().bladesNotZeroStream().forEach(blade2 -&gt; {  													//blade2's are in ANY grade of the OTHER monad</span>
-<span class="fc" id="L1147">					Blade bMult = GP.getResult(blade0, blade2);	// NOTE the reversal from left multiplication				//the two blades determine the result blade</span>
+<span class="fc bfc" id="L1157" title="All 2 branches covered.">		if (!isReferenceMatch(this, pM)) 			throw new IllegalArgumentException(&quot;Right multiply fails reference match.&quot;);</span>
+<span class="fc" id="L1158">		GProduct GP = getAlgebra().getGP();</span>
+<span class="fc" id="L1159">		Scale&lt;T&gt; newScales = new Scale&lt;T&gt;(getMode(), getAlgebra().getBasis(), scales.getCardinal()).zeroAll();</span>
+<span class="fc bfc" id="L1160" title="All 2 branches covered.">		if (sparseFlag) {										//If grade coverage is sparse, multiply blades BY grades present</span>
+<span class="fc" id="L1161">			bladeOfGradesStream().forEach(blade0 -&gt; { 							//blade0's are in a single grade of THIS monad</span>
+<span class="fc" id="L1162">				pM.getWeights().bladesNotZeroStream().forEach(blade2 -&gt; {  												//blade2's are in ANY grade of the OTHER monad</span>
+<span class="fc" id="L1163">					Blade bMult = GP.getResult(blade0, blade2);	// NOTE the reversal from left multiplication			//the two blades determine the result blade</span>
 					try {
-<span class="pc bpc" id="L1149" title="1 of 5 branches missed.">						switch (getMode()) {					//get the number at the result blade and +/- it with the product of numbers at the two blades.</span>
-<span class="fc" id="L1150">							case COMPLEXD -&gt; newScales.get(bMult).add(ComplexD	.multiply((ComplexD) get(blade0), (ComplexD) pM.get(blade2))</span>
-<span class="fc" id="L1151">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
-<span class="fc" id="L1152">							case COMPLEXF -&gt; newScales.get(bMult).add(ComplexF	.multiply((ComplexF) get(blade0), (ComplexF) pM.get(blade2))</span>
-<span class="fc" id="L1153">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
-<span class="fc" id="L1154">							case REALD -&gt; 	 newScales.get(bMult).add(RealD		.multiply((RealD) get(blade0), (RealD) pM.get(blade2))</span>
-<span class="fc" id="L1155">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
-<span class="fc" id="L1156">							case REALF -&gt;	 newScales.get(bMult).add(RealF		.multiply((RealF) get(blade0), (RealF) pM.get(blade2))</span>
-<span class="fc" id="L1157">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
-						}
-<span class="nc" id="L1159">					} catch (FieldBinaryException e) {			//Number reference match failures for multiply and add are caught here.</span>
-<span class="nc" id="L1160">						throw new IllegalArgumentException(&quot;Right multiply fails ProtoN reference match.&quot;);</span>
-<span class="fc" id="L1161">					}</span>
-<span class="fc" id="L1162">				});</span>
-<span class="fc" id="L1163">			});</span>
-		} else {												//If grade coverage is NOT sparse, multiply blades in order if non-zero. No gradeKey trickery.
-<span class="fc" id="L1165">			getWeights().bladesNotZeroStream().forEach(blade0 -&gt; {  													//blade0's are in ANY grade of THIS monad</span>
-<span class="fc" id="L1166">				pM.getWeights().bladesNotZeroStream().forEach(blade2 -&gt; {  												//blade2's are in ANY grade of the OTHER monad</span>
-<span class="fc" id="L1167">					Blade bMult = GP.getResult(blade0, blade2);	// NOTE the reversal from left multiplication			//the two blades determine the result blade</span>
-					try {
-<span class="pc bpc" id="L1169" title="1 of 5 branches missed.">						switch (getMode()) {					//get the number at the result blade and +/- it with the product of numbers at the two blades.</span>
-<span class="fc" id="L1170">							case COMPLEXD -&gt; newScales.get(bMult).add(ComplexD	.multiply((ComplexD) get(blade0), (ComplexD) pM.get(blade2))</span>
+<span class="pc bpc" id="L1165" title="1 of 5 branches missed.">						switch (getMode()) {					//get the number at the result blade and +/- it with the product of numbers at the two blades.</span>
+<span class="fc" id="L1166">							case COMPLEXD -&gt; newScales.get(bMult).add(ComplexD	.multiply(get(blade0), pM.get(blade2))</span>
+<span class="fc" id="L1167">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
+<span class="fc" id="L1168">							case COMPLEXF -&gt; newScales.get(bMult).add(ComplexF	.multiply(get(blade0), pM.get(blade2))</span>
+<span class="fc" id="L1169">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
+<span class="fc" id="L1170">							case REALD -&gt; 	 newScales.get(bMult).add(RealD		.multiply(get(blade0), pM.get(blade2))</span>
 <span class="fc" id="L1171">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
-<span class="fc" id="L1172">							case COMPLEXF -&gt; newScales.get(bMult).add(ComplexF	.multiply((ComplexF) get(blade0), (ComplexF) pM.get(blade2))</span>
+<span class="fc" id="L1172">							case REALF -&gt;	 newScales.get(bMult).add(RealF		.multiply(get(blade0), pM.get(blade2))</span>
 <span class="fc" id="L1173">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
-<span class="fc" id="L1174">							case REALD -&gt; 	 newScales.get(bMult).add(RealD		.multiply((RealD) get(blade0), (RealD) pM.get(blade2))</span>
-<span class="fc" id="L1175">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
-<span class="fc" id="L1176">							case REALF -&gt; 	 newScales.get(bMult).add(RealF		.multiply((RealF) get(blade0), (RealF) pM.get(blade2))</span>
-<span class="fc" id="L1177">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
 						}
-<span class="nc" id="L1179">					} catch (FieldBinaryException e) {			//Number reference match failures for multiply and add are caught here.</span>
-<span class="nc" id="L1180">						throw new IllegalArgumentException(&quot;Right multiply fails ProtoN reference match.&quot;);</span>
-<span class="fc" id="L1181">					}</span>
-<span class="fc" id="L1182">				});</span>
-<span class="fc" id="L1183">			});</span>
+<span class="pc" id="L1175">					} catch (FieldBinaryException e) {			//Number reference match failures for multiply and add are caught here.</span>
+<span class="nc" id="L1176">						throw new IllegalArgumentException(&quot;Right multiply fails ProtoN reference match.&quot;);</span>
+					}
+<span class="fc" id="L1178">				});</span>
+<span class="fc" id="L1179">			});</span>
+<span class="fc" id="L1180">		} else {												//If grade coverage is NOT sparse, multiply blades in order if non-zero. No gradeKey trickery.</span>
+<span class="fc" id="L1181">			getWeights().bladesNotZeroStream().forEach(blade0 -&gt; {  													//blade0's are in ANY grade of THIS monad</span>
+<span class="fc" id="L1182">				pM.getWeights().bladesNotZeroStream().forEach(blade2 -&gt; {  												//blade2's are in ANY grade of the OTHER monad</span>
+<span class="fc" id="L1183">					Blade bMult = GP.getResult(blade0, blade2);	// NOTE the reversal from left multiplication			//the two blades determine the result blade</span>
+					try {
+<span class="pc bpc" id="L1185" title="1 of 5 branches missed.">						switch (getMode()) {					//get the number at the result blade and +/- it with the product of numbers at the two blades.</span>
+<span class="fc" id="L1186">							case COMPLEXD -&gt; newScales.get(bMult).add(ComplexD	.multiply(get(blade0), pM.get(blade2))</span>
+<span class="fc" id="L1187">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
+<span class="fc" id="L1188">							case COMPLEXF -&gt; newScales.get(bMult).add(ComplexF	.multiply(get(blade0), pM.get(blade2))</span>
+<span class="fc" id="L1189">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
+<span class="fc" id="L1190">							case REALD -&gt; 	 newScales.get(bMult).add(RealD		.multiply(get(blade0), pM.get(blade2))</span>
+<span class="fc" id="L1191">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
+<span class="fc" id="L1192">							case REALF -&gt; 	 newScales.get(bMult).add(RealF		.multiply(get(blade0), pM.get(blade2))</span>
+<span class="fc" id="L1193">																				.scale(GP.getSign(blade0, blade2)));	//here is the +/- decision</span>
+						}
+<span class="pc" id="L1195">					} catch (FieldBinaryException e) {			//Number reference match failures for multiply and add are caught here.</span>
+<span class="nc" id="L1196">						throw new IllegalArgumentException(&quot;Right multiply fails ProtoN reference match.&quot;);</span>
+					}
+<span class="fc" id="L1198">				});</span>
+<span class="fc" id="L1199">			});</span>
 		}
-<span class="fc" id="L1185">		scales = newScales;										//newScales has the correct map between blades and numbers to be the multiplication result</span>
-<span class="fc" id="L1186">		setGradeKey();											//Let the monad sift through its numbers to reset the keys.</span>
-<span class="fc" id="L1187">		return this;</span>
+<span class="fc" id="L1201">		scales = newScales;										//newScales has the correct map between blades and numbers to be the multiplication result</span>
+<span class="fc" id="L1202">		setGradeKey();											//Let the monad sift through its numbers to reset the keys.</span>
+<span class="fc" id="L1203">		return this;</span>
 	}
 
 	/**
@@ -1195,11 +1211,11 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad (this one) returned after the operation
 	 */
 	public Monad anticommutator(Monad pM) {
-<span class="fc bfc" id="L1198" title="All 2 branches covered.">		if (!isReferenceMatch(this, pM))		throw new IllegalArgumentException(&quot;Anticommutator fails reference match.&quot;);</span>
-<span class="fc" id="L1199">		Monad rightSide = (GBuilder.copyOfMonad(this)).multiplyRight(pM);</span>
-<span class="fc" id="L1200">		(this.multiplyLeft(pM)).add(rightSide);</span>
-<span class="fc" id="L1201">		setGradeKey();</span>
-<span class="fc" id="L1202">		return this;</span>
+<span class="fc bfc" id="L1214" title="All 2 branches covered.">		if (!isReferenceMatch(this, pM))		throw new IllegalArgumentException(&quot;Anticommutator fails reference match.&quot;);</span>
+<span class="fc" id="L1215">		Monad rightSide = (GBuilder.copyOfMonad(this)).multiplyRight(pM);</span>
+<span class="fc" id="L1216">		(this.multiplyLeft(pM)).add(rightSide);</span>
+<span class="fc" id="L1217">		setGradeKey();</span>
+<span class="fc" id="L1218">		return this;</span>
 	}
 
 	/**
@@ -1210,34 +1226,34 @@ public class Monad implements Modal, Unitized {
 	 * 							The object throwing it is one of the ProtoN children in Scale
 	 */
 	public Monad normalize() throws FieldException {
-<span class="fc" id="L1213">		Monad tRev = (GBuilder.copyOfMonad(this)).reverse().conjugate();	//This is GP reversal and complex conjugation.								</span>
-<span class="fc" id="L1214">		(tRev.multiplyRight(this)).gradePart((byte) 0); 					//The scalar part will be real.</span>
+<span class="fc" id="L1229">		Monad tRev = (GBuilder.copyOfMonad(this)).reverse().conjugate();	//This is GP reversal and complex conjugation.								</span>
+<span class="fc" id="L1230">		(tRev.multiplyRight(this)).gradePart((byte) 0); 					//The scalar part will be real.</span>
 
-<span class="pc bpc" id="L1216" title="1 of 5 branches missed.">		switch (getMode()) {</span>
+<span class="pc bpc" id="L1232" title="1 of 5 branches missed.">		switch (getMode()) {</span>
 			case COMPLEXD -&gt; {
-<span class="fc" id="L1218">				ComplexD tMagCD = ((ComplexD) tRev.getWeights().getScalar().invert()); //img part == 0</span>
-<span class="fc" id="L1219">				tMagCD.setReal(Math.sqrt(Math.abs(tMagCD.getReal())));</span>
-<span class="fc" id="L1220">				this.scale(tMagCD);</span>
-<span class="fc" id="L1221">			}	</span>
+<span class="fc" id="L1234">				ComplexD tMagCD = (tRev.&lt;ComplexD&gt;getWeights().getScalar().invert()); //img part == 0</span>
+<span class="fc" id="L1235">				tMagCD.setReal(Math.sqrt(Math.abs(tMagCD.getReal())));</span>
+<span class="fc" id="L1236">				this.scale(tMagCD);</span>
+			}	
 			case COMPLEXF -&gt; {
-<span class="fc" id="L1223">				ComplexF tMagCF = ((ComplexF) tRev.getWeights().getScalar().invert()); //img part == 0</span>
-<span class="fc" id="L1224">				tMagCF.setReal((float) Math.sqrt(Math.abs(tMagCF.getReal())));</span>
-<span class="fc" id="L1225">				this.scale(tMagCF);	</span>
-<span class="fc" id="L1226">			}</span>
+<span class="fc" id="L1239">				ComplexF tMagCF = (tRev.&lt;ComplexF&gt;getWeights().getScalar().invert()); //img part == 0</span>
+<span class="fc" id="L1240">				tMagCF.setReal((float) Math.sqrt(Math.abs(tMagCF.getReal())));</span>
+<span class="fc" id="L1241">				this.scale(tMagCF);	</span>
+			}
 			case REALD -&gt; {
-<span class="fc" id="L1228">				RealD tMagRD = ((RealD) tRev.getWeights().getScalar().invert());</span>
-<span class="fc" id="L1229">				tMagRD.setReal(Math.sqrt(Math.abs(tMagRD.getReal())));</span>
-<span class="fc" id="L1230">				this.scale(tMagRD);		</span>
-<span class="fc" id="L1231">			}</span>
+<span class="fc" id="L1244">				RealD tMagRD = (tRev.&lt;RealD&gt;getWeights().getScalar().invert());</span>
+<span class="fc" id="L1245">				tMagRD.setReal(Math.sqrt(Math.abs(tMagRD.getReal())));</span>
+<span class="fc" id="L1246">				this.scale(tMagRD);		</span>
+			}
 			case REALF -&gt; {
-<span class="fc" id="L1233">				RealF tMagRF = ((RealF) tRev.getWeights().getScalar().invert());</span>
-<span class="fc" id="L1234">				tMagRF.setReal((float) Math.sqrt(Math.abs(tMagRF.getReal())));</span>
-<span class="fc" id="L1235">				this.scale(tMagRF);</span>
-<span class="fc" id="L1236">			}</span>
+<span class="fc" id="L1249">				RealF tMagRF = (tRev.&lt;RealF&gt;getWeights().getScalar().invert());</span>
+<span class="fc" id="L1250">				tMagRF.setReal((float) Math.sqrt(Math.abs(tMagRF.getReal())));</span>
+<span class="fc" id="L1251">				this.scale(tMagRF);</span>
+			}
 			default -&gt; {}
 		}
-<span class="fc" id="L1239">		setGradeKey();</span>
-<span class="fc" id="L1240">		return this;</span>
+<span class="fc" id="L1255">		setGradeKey();</span>
+<span class="fc" id="L1256">		return this;</span>
 	}
 
 	/**
@@ -1251,8 +1267,8 @@ public class Monad implements Modal, Unitized {
 	 * 						  is the Scale on behalf of one of its entries.
 	 */
 	public Monad normalizeOnVS() throws FieldException {
-<span class="fc" id="L1254">		scales.normalize();</span>
-<span class="fc" id="L1255">		return this;</span>
+<span class="fc" id="L1270">		scales.normalize();</span>
+<span class="fc" id="L1271">		return this;</span>
 	}
 
 	/**
@@ -1264,8 +1280,8 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad returns itself when done to support streaming operations.
 	 */
 	public Monad reverse() {
-<span class="fc" id="L1267">		scales.conjugateShirokov(2);</span>
-<span class="fc" id="L1268">		return this;</span>
+<span class="fc" id="L1283">		scales.conjugateShirokov(2);</span>
+<span class="fc" id="L1284">		return this;</span>
 	}
 
 	/**
@@ -1285,9 +1301,9 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad after the scaling is complete.
 	 */
 	public &lt;T extends ProtoN &amp; Field &amp; Normalizable&gt; Monad scale(T pScale) {
-<span class="fc" id="L1288">		scales.scale(pScale);</span>
-<span class="fc" id="L1289">		setGradeKey();</span>
-<span class="fc" id="L1290">		return this;</span>
+<span class="fc" id="L1304">		scales.scale(pScale);</span>
+<span class="fc" id="L1305">		setGradeKey();</span>
+<span class="fc" id="L1306">		return this;</span>
 	}
 
 	/**
@@ -1304,9 +1320,9 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad after the scaling is complete.
 	 */
 	protected Monad scale(Number pN) {
-<span class="fc" id="L1307">		scales.weightsStream().forEach(x -&gt; x.scale(pN));</span>
-<span class="fc" id="L1308">		setGradeKey();</span>
-<span class="fc" id="L1309">		return this;</span>
+<span class="fc" id="L1323">		scales.weightsStream().forEach(x -&gt; x.scale(pN));</span>
+<span class="fc" id="L1324">		setGradeKey();</span>
+<span class="fc" id="L1325">		return this;</span>
 	}
 
 	/**
@@ -1325,23 +1341,23 @@ public class Monad implements Modal, Unitized {
 	 * @throws CladosException gets thrown when the coefficient array is not suitable.
 	 */
 	public &lt;T extends ProtoN &amp; Field &amp; Normalizable&gt; Monad setCoeff(T[] ppC) throws CladosException {
-<span class="pc bpc" id="L1328" title="3 of 6 branches missed.">		if (ppC.length != getAlgebra().getBladeCount() | ppC.length == 0)</span>
-<span class="nc" id="L1329">			throw new CladosMonadException(this, &quot;Coefficient array passed for coefficient copy is wrong length&quot;);</span>
+<span class="pc bpc" id="L1344" title="3 of 6 branches missed.">		if (ppC.length != getAlgebra().getBladeCount() | ppC.length == 0)</span>
+<span class="nc" id="L1345">			throw new CladosMonadException(this, &quot;Coefficient array passed for coefficient copy is wrong length&quot;);</span>
 
-<span class="fc" id="L1331">		if 	(</span>
-<span class="fc bfc" id="L1332" title="All 2 branches covered.">			(ppC[0] instanceof RealF) &amp; (getMode() == REALF)</span>
-<span class="fc bfc" id="L1333" title="All 2 branches covered.">		| 	(ppC[0] instanceof RealD) &amp; (getMode() == REALD)</span>
-<span class="fc bfc" id="L1334" title="All 2 branches covered.">		| 	(ppC[0] instanceof ComplexF) &amp; (getMode() == COMPLEXF)</span>
-<span class="pc bpc" id="L1335" title="1 of 4 branches missed.">		| 	(ppC[0] instanceof ComplexD) &amp; (getMode() == COMPLEXD)</span>
+		if 	(
+<span class="fc bfc" id="L1348" title="All 2 branches covered.">			(ppC[0] instanceof RealF) &amp; (getMode() == REALF)</span>
+<span class="fc bfc" id="L1349" title="All 2 branches covered.">		| 	(ppC[0] instanceof RealD) &amp; (getMode() == REALD)</span>
+<span class="fc bfc" id="L1350" title="All 2 branches covered.">		| 	(ppC[0] instanceof ComplexF) &amp; (getMode() == COMPLEXF)</span>
+<span class="pc bpc" id="L1351" title="1 of 4 branches missed.">		| 	(ppC[0] instanceof ComplexD) &amp; (getMode() == COMPLEXD)</span>
 			)
 		{
-<span class="fc" id="L1338">			scales.setNumbers(FListBuilder.copyOf(getMode(), ppC));</span>
-<span class="fc" id="L1339">			setGradeKey();</span>
-		} 
+<span class="fc" id="L1354">			scales.setNumbers(FListBuilder.copyOf(getMode(), ppC));</span>
+<span class="fc" id="L1355">			setGradeKey();</span>
+<span class="fc" id="L1356">		} </span>
 		else 
-<span class="nc" id="L1342">			throw new CladosMonadException(this, &quot;Coefficient array passed for coefficient copy is different mode.&quot;);</span>
+<span class="nc" id="L1358">			throw new CladosMonadException(this, &quot;Coefficient array passed for coefficient copy is different mode.&quot;);</span>
 
-<span class="fc" id="L1344">		return this;</span>
+<span class="fc" id="L1360">		return this;</span>
 	}
 
 	/**
@@ -1357,22 +1373,22 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad this one after the grade key is set.
 	 */
 	public Monad setGradeKey() {
-<span class="fc" id="L1360">		foundGrades = 0;</span>
-<span class="fc" id="L1361">		gradeKey = 0;</span>
+<span class="fc" id="L1376">		foundGrades = 0;</span>
+<span class="fc" id="L1377">		gradeKey = 0;</span>
 
-<span class="fc" id="L1363">		gradeStream().forEach(grade -&gt; {</span>
-<span class="fc bfc" id="L1364" title="All 2 branches covered.">			if (bladeOfGradeStream((byte) grade).anyMatch(blade -&gt; getWeights().isNotZeroAt(blade))){</span>
-<span class="fc" id="L1365">				foundGrades++;</span>
-<span class="fc" id="L1366">				gradeKey += (long) Math.pow(10, grade);</span>
+<span class="fc" id="L1379">		gradeStream().forEach(grade -&gt; {</span>
+<span class="fc bfc" id="L1380" title="All 2 branches covered.">			if (bladeOfGradeStream((byte) grade).anyMatch(blade -&gt; getWeights().isNotZeroAt(blade))){</span>
+<span class="fc" id="L1381">				foundGrades++;</span>
+<span class="fc" id="L1382">				gradeKey += (long) Math.pow(10, grade);</span>
 			}
-<span class="fc" id="L1368">		});</span>
+<span class="fc" id="L1384">		});</span>
 
-<span class="fc bfc" id="L1370" title="All 2 branches covered.">		if (gradeKey == 0) {	//Special case for scalars. If no grades detected, scalar it must be.</span>
-<span class="fc" id="L1371">			foundGrades++;</span>
-<span class="fc" id="L1372">			gradeKey++;</span>
+<span class="fc bfc" id="L1386" title="All 2 branches covered.">		if (gradeKey == 0) {	//Special case for scalars. If no grades detected, scalar it must be.</span>
+<span class="fc" id="L1387">			foundGrades++;</span>
+<span class="fc" id="L1388">			gradeKey++;</span>
 		}
-<span class="fc bfc" id="L1374" title="All 2 branches covered.">		sparseFlag = (foundGrades &lt;= getAlgebra().getGradeCount() / 2) ? true : false;</span>
-<span class="fc" id="L1375">		return this;</span>
+<span class="fc bfc" id="L1390" title="All 2 branches covered.">		sparseFlag = (foundGrades &lt;= getAlgebra().getGradeCount() / 2) ? true : false;</span>
+<span class="fc" id="L1391">		return this;</span>
 	}
 
 	/**
@@ -1382,8 +1398,8 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad after setting the name.
 	 */
 	public Monad setName(String pName) {
-<span class="fc" id="L1385">		name = pName;</span>
-<span class="fc" id="L1386">		return this;</span>
+<span class="fc" id="L1401">		name = pName;</span>
+<span class="fc" id="L1402">		return this;</span>
 	}
 
 	/**
@@ -1410,13 +1426,13 @@ public class Monad implements Modal, Unitized {
 	 *                              doesn't share exactly the same Basis as the one it replaces.
 	 */
 	public Monad setScale(Scale&lt;?&gt; pScale) throws CladosMonadException {
-<span class="fc bfc" id="L1413" title="All 2 branches covered.">		if (pScale.getBasis() != scales.getBasis())</span>
-<span class="fc" id="L1414">			throw new CladosMonadException(this, &quot;Coefficient array offered uses a different basis &quot;);</span>
+<span class="fc bfc" id="L1429" title="All 2 branches covered.">		if (pScale.getBasis() != scales.getBasis())</span>
+<span class="fc" id="L1430">			throw new CladosMonadException(this, &quot;Coefficient array offered uses a different basis &quot;);</span>
 		
-<span class="fc" id="L1416">		scales = pScale;</span>
-<span class="fc" id="L1417">		setGradeKey();</span>
+<span class="fc" id="L1432">		scales = pScale;</span>
+<span class="fc" id="L1433">		setGradeKey();</span>
 
-<span class="fc" id="L1419">		return this;</span>
+<span class="fc" id="L1435">		return this;</span>
 	}
 
 	/**
@@ -1439,7 +1455,7 @@ public class Monad implements Modal, Unitized {
 	 * @return ProtoN but in practice it is always a child of ProtoN
 	 */
 	public &lt;T extends ProtoN &amp; Field &amp; Normalizable&gt; T sqMagnitude() {
-<span class="fc" id="L1442">		return (T) scales.modulusSQSum();</span>
+<span class="fc" id="L1458">		return (T) scales.modulusSQSum();</span>
 	}
 
 	/**
@@ -1452,17 +1468,17 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad returned that has the passed monad subtracted from it.
 	 */
 	public Monad subtract(Monad pM) {
-<span class="fc bfc" id="L1455" title="All 2 branches covered.">		if (!Monad.isReferenceMatch(this, pM))</span>
-<span class="fc" id="L1456">			throw new IllegalArgumentException(&quot;Can't subtract monads without a reference match.&quot;);</span>
-<span class="fc" id="L1457">		pM.bladesNotZeroStream().forEach(blade -&gt; {		//Monads are reference matches now</span>
+<span class="fc bfc" id="L1471" title="All 2 branches covered.">		if (!Monad.isReferenceMatch(this, pM))</span>
+<span class="fc" id="L1472">			throw new IllegalArgumentException(&quot;Can't subtract monads without a reference match.&quot;);</span>
+<span class="fc" id="L1473">		pM.bladesNotZeroStream().forEach(blade -&gt; {		//Monads are reference matches now</span>
 			try {										//but their Scales don't realize that and we have
-<span class="fc" id="L1459">				scales.get(blade).subtract(pM.scales.get(blade));</span>
-<span class="nc" id="L1460">			} catch (FieldBinaryException e) {			//to check again because weights are mutable.</span>
-<span class="nc" id="L1461">				throw new IllegalArgumentException(&quot;Can't subtract when cardinals don't match.&quot;);</span>
-<span class="fc" id="L1462">			}</span>
-<span class="fc" id="L1463">		});</span>
-<span class="fc" id="L1464">		setGradeKey();</span>
-<span class="fc" id="L1465">		return this;</span>
+<span class="fc" id="L1475">				scales.get(blade).subtract(pM.scales.get(blade));</span>
+<span class="pc" id="L1476">			} catch (FieldBinaryException e) {			//to check again because weights are mutable.</span>
+<span class="nc" id="L1477">				throw new IllegalArgumentException(&quot;Can't subtract when cardinals don't match.&quot;);</span>
+			}
+<span class="fc" id="L1479">		});</span>
+<span class="fc" id="L1480">		setGradeKey();</span>
+<span class="fc" id="L1481">		return this;</span>
 	}
 
 	/**
@@ -1475,8 +1491,8 @@ public class Monad implements Modal, Unitized {
 	 * @return Monad after setting the algebra.
 	 */
 	protected Monad setAlgebra(Algebra pA) {
-<span class="fc" id="L1478">		algebra = pA;</span>
-<span class="fc" id="L1479">		return this;</span>
+<span class="fc" id="L1494">		algebra = pA;</span>
+<span class="fc" id="L1495">		return this;</span>
 	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
