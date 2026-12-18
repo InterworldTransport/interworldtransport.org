@@ -305,88 +305,87 @@
 <a class="jxr_linenumber" name="L297" href="#L297">297</a> <em class="jxr_javadoccomment">     * Get the Scale object associated with the blade in the outer layer of the map. </em>
 <a class="jxr_linenumber" name="L298" href="#L298">298</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
 <a class="jxr_linenumber" name="L299" href="#L299">299</a> <em class="jxr_javadoccomment">     * Be aware that blades from outside algebra1 might be passed in here... AND SUCCEED. This can happen because blades are not</em>
-<a class="jxr_linenumber" name="L300" href="#L300">300</a> <em class="jxr_javadoccomment">     * aware of an algebra's signature. They aren't even aware of the algebra. What will cause a miss here happens when blades </em>
-<a class="jxr_linenumber" name="L301" href="#L301">301</a> <em class="jxr_javadoccomment">     * from different sized algebras (p+q+r) are offered. A pscalar from a large algebra won't match any blade from a smaller </em>
-<a class="jxr_linenumber" name="L302" href="#L302">302</a> <em class="jxr_javadoccomment">     * algebra because their long keys are unique. However, scalar blades in all bases WILL match.</em>
-<a class="jxr_linenumber" name="L303" href="#L303">303</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
-<a class="jxr_linenumber" name="L304" href="#L304">304</a> <em class="jxr_javadoccomment">     * If it is necessary to prevent blades from outside algebra1 working here, the developer must do the check themselves by </em>
-<a class="jxr_linenumber" name="L305" href="#L305">305</a> <em class="jxr_javadoccomment">     * examinging the object from which they are deriving a blade reference.</em>
-<a class="jxr_linenumber" name="L306" href="#L306">306</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
-<a class="jxr_linenumber" name="L307" href="#L307">307</a> <em class="jxr_javadoccomment">     * @param pB    Blade to use as the index for finding the Scale map</em>
-<a class="jxr_linenumber" name="L308" href="#L308">308</a> <em class="jxr_javadoccomment">     * @return Scale of D which extend ProtoN and other numeric interfaces</em>
-<a class="jxr_linenumber" name="L309" href="#L309">309</a> <em class="jxr_javadoccomment">     */</em>
-<a class="jxr_linenumber" name="L310" href="#L310">310</a>     <strong class="jxr_keyword">public</strong> Scale&lt;D&gt; getScale(<a name="Blade" href="../../../org/interworldtransport/cladosG/Blade.html#Blade">Blade</a> pB) {
-<a class="jxr_linenumber" name="L311" href="#L311">311</a>         <strong class="jxr_keyword">if</strong> (pB == <strong class="jxr_keyword">null</strong>)                                         <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;    <em class="jxr_comment">//Dodge the null pointer exception</em>
-<a class="jxr_linenumber" name="L312" href="#L312">312</a>         <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">return</strong> mapOfMaps.get(pB);                                          <em class="jxr_comment">//If mapOfMaps does NOT have the key, return null.        </em>
-<a class="jxr_linenumber" name="L313" href="#L313">313</a>     }
-<a class="jxr_linenumber" name="L314" href="#L314">314</a> 
-<a class="jxr_linenumber" name="L315" href="#L315">315</a>     <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L316" href="#L316">316</a> <em class="jxr_javadoccomment">     * Get the weight at the blade pair. If the blade pair isn't in the weights map, null is returned.</em>
-<a class="jxr_linenumber" name="L317" href="#L317">317</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
-<a class="jxr_linenumber" name="L318" href="#L318">318</a> <em class="jxr_javadoccomment">     * @param pB1 Blade #1 of the pair (a row) for which to fetch a weight</em>
-<a class="jxr_linenumber" name="L319" href="#L319">319</a> <em class="jxr_javadoccomment">     * @param pB2 Blade #2 of the pair (a col) for which to fetch a weight</em>
-<a class="jxr_linenumber" name="L320" href="#L320">320</a> <em class="jxr_javadoccomment">     * @return D which is just a cladosF number. A child of ProtoN.</em>
-<a class="jxr_linenumber" name="L321" href="#L321">321</a> <em class="jxr_javadoccomment">     */</em>
-<a class="jxr_linenumber" name="L322" href="#L322">322</a>     <strong class="jxr_keyword">public</strong> D getWeight(<a name="Blade" href="../../../org/interworldtransport/cladosG/Blade.html#Blade">Blade</a> pB1, <a name="Blade" href="../../../org/interworldtransport/cladosG/Blade.html#Blade">Blade</a> pB2) {
-<a class="jxr_linenumber" name="L323" href="#L323">323</a>         <strong class="jxr_keyword">if</strong> (pB1 == <strong class="jxr_keyword">null</strong> | pB2 == <strong class="jxr_keyword">null</strong>)                          <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;    <em class="jxr_comment">//Null is returned BECAUSE the blade pair can't exist</em>
-<a class="jxr_linenumber" name="L324" href="#L324">324</a>         <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">return</strong> mapOfWeights.get(<strong class="jxr_keyword">new</strong> <a name="BladeDuet" href="../../../org/interworldtransport/cladosG/BladeDuet.html#BladeDuet">BladeDuet</a>(pB1, pB2));                  <em class="jxr_comment">//Null is returned IF the blade pair isn't in the map</em>
-<a class="jxr_linenumber" name="L325" href="#L325">325</a>     }
-<a class="jxr_linenumber" name="L326" href="#L326">326</a> 
-<a class="jxr_linenumber" name="L327" href="#L327">327</a>     <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L328" href="#L328">328</a> <em class="jxr_javadoccomment">     * PUT a Blade, Scale key/value pair into the mapOfMaps. Check that the operation is legitimate first, though.</em>
-<a class="jxr_linenumber" name="L329" href="#L329">329</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
-<a class="jxr_linenumber" name="L330" href="#L330">330</a> <em class="jxr_javadoccomment">     * @param pB    Blade to use as the key for finding the Scale map</em>
-<a class="jxr_linenumber" name="L331" href="#L331">331</a> <em class="jxr_javadoccomment">     * @param pS    Scale of D which extend ProtoN and other numeric interfaces</em>
-<a class="jxr_linenumber" name="L332" href="#L332">332</a> <em class="jxr_javadoccomment">     * @return Frame of D which extend ProtoN and other numeric interfaces. Basically... this object.</em>
-<a class="jxr_linenumber" name="L333" href="#L333">333</a> <em class="jxr_javadoccomment">     */</em>
-<a class="jxr_linenumber" name="L334" href="#L334">334</a>     <strong class="jxr_keyword">public</strong> Connection&lt;D&gt; put(<a name="Blade" href="../../../org/interworldtransport/cladosG/Blade.html#Blade">Blade</a> pB, Scale&lt;D&gt; pS) {
-<a class="jxr_linenumber" name="L335" href="#L335">335</a>         <strong class="jxr_keyword">if</strong> (pB == <strong class="jxr_keyword">null</strong>)                                         <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;    <em class="jxr_comment">//Do nothing.</em>
-<a class="jxr_linenumber" name="L336" href="#L336">336</a>         <strong class="jxr_keyword">if</strong> (algebra1.getBasis().hasBlade(pB) &amp; pS.getBasis().hasBlade(pB)) {    <em class="jxr_comment">//Ensures Scale's basis matches (well enough) Algebra's basis.</em>
-<a class="jxr_linenumber" name="L337" href="#L337">337</a>             mapOfMaps.put(pB, pS);                                              <em class="jxr_comment">//Do something</em>
-<a class="jxr_linenumber" name="L338" href="#L338">338</a>             setAltMaps();                                                       <em class="jxr_comment">//that has ripple effects</em>
-<a class="jxr_linenumber" name="L339" href="#L339">339</a>         }    
-<a class="jxr_linenumber" name="L340" href="#L340">340</a>         <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
-<a class="jxr_linenumber" name="L341" href="#L341">341</a>     }
-<a class="jxr_linenumber" name="L342" href="#L342">342</a> 
-<a class="jxr_linenumber" name="L343" href="#L343">343</a>     <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L344" href="#L344">344</a> <em class="jxr_javadoccomment">     * Remove a Blade, Scale key/value pair into the mapOfMaps. Check for legitimate use isn't needed, though, because remove</em>
-<a class="jxr_linenumber" name="L345" href="#L345">345</a> <em class="jxr_javadoccomment">     * fails quietly if the key isn't present.</em>
-<a class="jxr_linenumber" name="L346" href="#L346">346</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
-<a class="jxr_linenumber" name="L347" href="#L347">347</a> <em class="jxr_javadoccomment">     * @param pB    Blade to use as the key for finding the Scale map</em>
-<a class="jxr_linenumber" name="L348" href="#L348">348</a> <em class="jxr_javadoccomment">     * @return Connection of D which extend ProtoN and other numeric interfaces. Basically... this object.</em>
-<a class="jxr_linenumber" name="L349" href="#L349">349</a> <em class="jxr_javadoccomment">     */</em>
-<a class="jxr_linenumber" name="L350" href="#L350">350</a>     <strong class="jxr_keyword">public</strong> Connection&lt;D&gt; remove(<a name="Blade" href="../../../org/interworldtransport/cladosG/Blade.html#Blade">Blade</a> pB) {
-<a class="jxr_linenumber" name="L351" href="#L351">351</a>         <strong class="jxr_keyword">if</strong> (pB == <strong class="jxr_keyword">null</strong>)                        <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;                     <em class="jxr_comment">//Do nothing.</em>
-<a class="jxr_linenumber" name="L352" href="#L352">352</a>         <strong class="jxr_keyword">if</strong> (mapOfMaps.remove(pB) != <strong class="jxr_keyword">null</strong>)      setAltMaps();                    <em class="jxr_comment">//Do something.</em>
-<a class="jxr_linenumber" name="L353" href="#L353">353</a>         <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
-<a class="jxr_linenumber" name="L354" href="#L354">354</a>     }
-<a class="jxr_linenumber" name="L355" href="#L355">355</a> 
-<a class="jxr_linenumber" name="L356" href="#L356">356</a>     <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L357" href="#L357">357</a> <em class="jxr_javadoccomment">     * This method causes all coefficients to be set to zero re-using their cardinals.</em>
-<a class="jxr_linenumber" name="L358" href="#L358">358</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
-<a class="jxr_linenumber" name="L359" href="#L359">359</a> <em class="jxr_javadoccomment">     * @param pMode CladosField mode in which the numbers operate.</em>
-<a class="jxr_linenumber" name="L360" href="#L360">360</a> <em class="jxr_javadoccomment">     * @return Connection after it has had all the numbers zero'd out.</em>
-<a class="jxr_linenumber" name="L361" href="#L361">361</a> <em class="jxr_javadoccomment">     */</em>
-<a class="jxr_linenumber" name="L362" href="#L362">362</a>     <strong class="jxr_keyword">protected</strong> Connection&lt;D&gt; zeroAll(<a name="CladosField" href="../../../org/interworldtransport/cladosF/CladosField.html#CladosField">CladosField</a> pMode) {
-<a class="jxr_linenumber" name="L363" href="#L363">363</a>         <strong class="jxr_keyword">return</strong> zeroAll(pMode, card);
-<a class="jxr_linenumber" name="L364" href="#L364">364</a> 	}
-<a class="jxr_linenumber" name="L365" href="#L365">365</a> 
-<a class="jxr_linenumber" name="L366" href="#L366">366</a>     <em class="jxr_javadoccomment">/**</em>
-<a class="jxr_linenumber" name="L367" href="#L367">367</a> <em class="jxr_javadoccomment">     * This method causes all coefficients to be set to zero using the new cardinal.</em>
-<a class="jxr_linenumber" name="L368" href="#L368">368</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
-<a class="jxr_linenumber" name="L369" href="#L369">369</a> <em class="jxr_javadoccomment">     * @param pMode CladosField mode in which the numbers operate.</em>
-<a class="jxr_linenumber" name="L370" href="#L370">370</a> <em class="jxr_javadoccomment">     * @param pCard Cardinal to use when rebuilding the numbers.</em>
-<a class="jxr_linenumber" name="L371" href="#L371">371</a> <em class="jxr_javadoccomment">     * @return Connection after it has had all the numbers zero'd out.</em>
-<a class="jxr_linenumber" name="L372" href="#L372">372</a> <em class="jxr_javadoccomment">     */</em>
-<a class="jxr_linenumber" name="L373" href="#L373">373</a>     <strong class="jxr_keyword">protected</strong> Connection&lt;D&gt; zeroAll(<a name="CladosField" href="../../../org/interworldtransport/cladosF/CladosField.html#CladosField">CladosField</a> pMode, <a name="Cardinal" href="../../../org/interworldtransport/cladosF/Cardinal.html#Cardinal">Cardinal</a> pCard) {
-<a class="jxr_linenumber" name="L374" href="#L374">374</a>         bladeStream().forEach(b -&gt; {
-<a class="jxr_linenumber" name="L375" href="#L375">375</a>              Scale&lt;D&gt; tScale = <strong class="jxr_keyword">new</strong> Scale&lt;D&gt;(mode, algebra2.getBasis(), pCard);                                          <em class="jxr_comment">//Create a zero Scale using the inner algebra</em>
-<a class="jxr_linenumber" name="L376" href="#L376">376</a> 			    mapOfMaps.put(b, tScale);
-<a class="jxr_linenumber" name="L377" href="#L377">377</a>             });
-<a class="jxr_linenumber" name="L378" href="#L378">378</a>         setAltMaps();
-<a class="jxr_linenumber" name="L379" href="#L379">379</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
-<a class="jxr_linenumber" name="L380" href="#L380">380</a> 	}
-<a class="jxr_linenumber" name="L381" href="#L381">381</a> }
+<a class="jxr_linenumber" name="L300" href="#L300">300</a> <em class="jxr_javadoccomment">     * aware of an algebra's signature. They aren't even aware of the algebra. A blade matches when its generator mask fits</em>
+<a class="jxr_linenumber" name="L301" href="#L301">301</a> <em class="jxr_javadoccomment">     * within the connected basis; a pscalar from a larger algebra won't match a smaller basis, while a scalar blade matches all.</em>
+<a class="jxr_linenumber" name="L302" href="#L302">302</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
+<a class="jxr_linenumber" name="L303" href="#L303">303</a> <em class="jxr_javadoccomment">     * If it is necessary to prevent blades from outside algebra1 working here, the developer must do the check themselves by </em>
+<a class="jxr_linenumber" name="L304" href="#L304">304</a> <em class="jxr_javadoccomment">     * examinging the object from which they are deriving a blade reference.</em>
+<a class="jxr_linenumber" name="L305" href="#L305">305</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
+<a class="jxr_linenumber" name="L306" href="#L306">306</a> <em class="jxr_javadoccomment">     * @param pB    Blade to use as the index for finding the Scale map</em>
+<a class="jxr_linenumber" name="L307" href="#L307">307</a> <em class="jxr_javadoccomment">     * @return Scale of D which extend ProtoN and other numeric interfaces</em>
+<a class="jxr_linenumber" name="L308" href="#L308">308</a> <em class="jxr_javadoccomment">     */</em>
+<a class="jxr_linenumber" name="L309" href="#L309">309</a>     <strong class="jxr_keyword">public</strong> Scale&lt;D&gt; getScale(<a name="Blade" href="../../../org/interworldtransport/cladosG/Blade.html#Blade">Blade</a> pB) {
+<a class="jxr_linenumber" name="L310" href="#L310">310</a>         <strong class="jxr_keyword">if</strong> (pB == <strong class="jxr_keyword">null</strong>)                                         <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;    <em class="jxr_comment">//Dodge the null pointer exception</em>
+<a class="jxr_linenumber" name="L311" href="#L311">311</a>         <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">return</strong> mapOfMaps.get(pB);                                          <em class="jxr_comment">//If mapOfMaps does NOT have the key, return null.        </em>
+<a class="jxr_linenumber" name="L312" href="#L312">312</a>     }
+<a class="jxr_linenumber" name="L313" href="#L313">313</a> 
+<a class="jxr_linenumber" name="L314" href="#L314">314</a>     <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L315" href="#L315">315</a> <em class="jxr_javadoccomment">     * Get the weight at the blade pair. If the blade pair isn't in the weights map, null is returned.</em>
+<a class="jxr_linenumber" name="L316" href="#L316">316</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
+<a class="jxr_linenumber" name="L317" href="#L317">317</a> <em class="jxr_javadoccomment">     * @param pB1 Blade #1 of the pair (a row) for which to fetch a weight</em>
+<a class="jxr_linenumber" name="L318" href="#L318">318</a> <em class="jxr_javadoccomment">     * @param pB2 Blade #2 of the pair (a col) for which to fetch a weight</em>
+<a class="jxr_linenumber" name="L319" href="#L319">319</a> <em class="jxr_javadoccomment">     * @return D which is just a cladosF number. A child of ProtoN.</em>
+<a class="jxr_linenumber" name="L320" href="#L320">320</a> <em class="jxr_javadoccomment">     */</em>
+<a class="jxr_linenumber" name="L321" href="#L321">321</a>     <strong class="jxr_keyword">public</strong> D getWeight(<a name="Blade" href="../../../org/interworldtransport/cladosG/Blade.html#Blade">Blade</a> pB1, <a name="Blade" href="../../../org/interworldtransport/cladosG/Blade.html#Blade">Blade</a> pB2) {
+<a class="jxr_linenumber" name="L322" href="#L322">322</a>         <strong class="jxr_keyword">if</strong> (pB1 == <strong class="jxr_keyword">null</strong> | pB2 == <strong class="jxr_keyword">null</strong>)                          <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">null</strong>;    <em class="jxr_comment">//Null is returned BECAUSE the blade pair can't exist</em>
+<a class="jxr_linenumber" name="L323" href="#L323">323</a>         <strong class="jxr_keyword">else</strong> <strong class="jxr_keyword">return</strong> mapOfWeights.get(<strong class="jxr_keyword">new</strong> <a name="BladeDuet" href="../../../org/interworldtransport/cladosG/BladeDuet.html#BladeDuet">BladeDuet</a>(pB1, pB2));                  <em class="jxr_comment">//Null is returned IF the blade pair isn't in the map</em>
+<a class="jxr_linenumber" name="L324" href="#L324">324</a>     }
+<a class="jxr_linenumber" name="L325" href="#L325">325</a> 
+<a class="jxr_linenumber" name="L326" href="#L326">326</a>     <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L327" href="#L327">327</a> <em class="jxr_javadoccomment">     * PUT a Blade, Scale key/value pair into the mapOfMaps. Check that the operation is legitimate first, though.</em>
+<a class="jxr_linenumber" name="L328" href="#L328">328</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
+<a class="jxr_linenumber" name="L329" href="#L329">329</a> <em class="jxr_javadoccomment">     * @param pB    Blade to use as the key for finding the Scale map</em>
+<a class="jxr_linenumber" name="L330" href="#L330">330</a> <em class="jxr_javadoccomment">     * @param pS    Scale of D which extend ProtoN and other numeric interfaces</em>
+<a class="jxr_linenumber" name="L331" href="#L331">331</a> <em class="jxr_javadoccomment">     * @return Frame of D which extend ProtoN and other numeric interfaces. Basically... this object.</em>
+<a class="jxr_linenumber" name="L332" href="#L332">332</a> <em class="jxr_javadoccomment">     */</em>
+<a class="jxr_linenumber" name="L333" href="#L333">333</a>     <strong class="jxr_keyword">public</strong> Connection&lt;D&gt; put(<a name="Blade" href="../../../org/interworldtransport/cladosG/Blade.html#Blade">Blade</a> pB, Scale&lt;D&gt; pS) {
+<a class="jxr_linenumber" name="L334" href="#L334">334</a>         <strong class="jxr_keyword">if</strong> (pB == <strong class="jxr_keyword">null</strong>)                                         <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;    <em class="jxr_comment">//Do nothing.</em>
+<a class="jxr_linenumber" name="L335" href="#L335">335</a>         <strong class="jxr_keyword">if</strong> (algebra1.getBasis().hasBlade(pB) &amp; pS.getBasis().hasBlade(pB)) {    <em class="jxr_comment">//Ensures Scale's basis matches (well enough) Algebra's basis.</em>
+<a class="jxr_linenumber" name="L336" href="#L336">336</a>             mapOfMaps.put(pB, pS);                                              <em class="jxr_comment">//Do something</em>
+<a class="jxr_linenumber" name="L337" href="#L337">337</a>             setAltMaps();                                                       <em class="jxr_comment">//that has ripple effects</em>
+<a class="jxr_linenumber" name="L338" href="#L338">338</a>         }    
+<a class="jxr_linenumber" name="L339" href="#L339">339</a>         <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
+<a class="jxr_linenumber" name="L340" href="#L340">340</a>     }
+<a class="jxr_linenumber" name="L341" href="#L341">341</a> 
+<a class="jxr_linenumber" name="L342" href="#L342">342</a>     <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L343" href="#L343">343</a> <em class="jxr_javadoccomment">     * Remove a Blade, Scale key/value pair into the mapOfMaps. Check for legitimate use isn't needed, though, because remove</em>
+<a class="jxr_linenumber" name="L344" href="#L344">344</a> <em class="jxr_javadoccomment">     * fails quietly if the key isn't present.</em>
+<a class="jxr_linenumber" name="L345" href="#L345">345</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
+<a class="jxr_linenumber" name="L346" href="#L346">346</a> <em class="jxr_javadoccomment">     * @param pB    Blade to use as the key for finding the Scale map</em>
+<a class="jxr_linenumber" name="L347" href="#L347">347</a> <em class="jxr_javadoccomment">     * @return Connection of D which extend ProtoN and other numeric interfaces. Basically... this object.</em>
+<a class="jxr_linenumber" name="L348" href="#L348">348</a> <em class="jxr_javadoccomment">     */</em>
+<a class="jxr_linenumber" name="L349" href="#L349">349</a>     <strong class="jxr_keyword">public</strong> Connection&lt;D&gt; remove(<a name="Blade" href="../../../org/interworldtransport/cladosG/Blade.html#Blade">Blade</a> pB) {
+<a class="jxr_linenumber" name="L350" href="#L350">350</a>         <strong class="jxr_keyword">if</strong> (pB == <strong class="jxr_keyword">null</strong>)                        <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;                     <em class="jxr_comment">//Do nothing.</em>
+<a class="jxr_linenumber" name="L351" href="#L351">351</a>         <strong class="jxr_keyword">if</strong> (mapOfMaps.remove(pB) != <strong class="jxr_keyword">null</strong>)      setAltMaps();                    <em class="jxr_comment">//Do something.</em>
+<a class="jxr_linenumber" name="L352" href="#L352">352</a>         <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
+<a class="jxr_linenumber" name="L353" href="#L353">353</a>     }
+<a class="jxr_linenumber" name="L354" href="#L354">354</a> 
+<a class="jxr_linenumber" name="L355" href="#L355">355</a>     <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L356" href="#L356">356</a> <em class="jxr_javadoccomment">     * This method causes all coefficients to be set to zero re-using their cardinals.</em>
+<a class="jxr_linenumber" name="L357" href="#L357">357</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
+<a class="jxr_linenumber" name="L358" href="#L358">358</a> <em class="jxr_javadoccomment">     * @param pMode CladosField mode in which the numbers operate.</em>
+<a class="jxr_linenumber" name="L359" href="#L359">359</a> <em class="jxr_javadoccomment">     * @return Connection after it has had all the numbers zero'd out.</em>
+<a class="jxr_linenumber" name="L360" href="#L360">360</a> <em class="jxr_javadoccomment">     */</em>
+<a class="jxr_linenumber" name="L361" href="#L361">361</a>     <strong class="jxr_keyword">protected</strong> Connection&lt;D&gt; zeroAll(<a name="CladosField" href="../../../org/interworldtransport/cladosF/CladosField.html#CladosField">CladosField</a> pMode) {
+<a class="jxr_linenumber" name="L362" href="#L362">362</a>         <strong class="jxr_keyword">return</strong> zeroAll(pMode, card);
+<a class="jxr_linenumber" name="L363" href="#L363">363</a> 	}
+<a class="jxr_linenumber" name="L364" href="#L364">364</a> 
+<a class="jxr_linenumber" name="L365" href="#L365">365</a>     <em class="jxr_javadoccomment">/**</em>
+<a class="jxr_linenumber" name="L366" href="#L366">366</a> <em class="jxr_javadoccomment">     * This method causes all coefficients to be set to zero using the new cardinal.</em>
+<a class="jxr_linenumber" name="L367" href="#L367">367</a> <em class="jxr_javadoccomment">     * &lt;br&gt;&lt;br&gt;</em>
+<a class="jxr_linenumber" name="L368" href="#L368">368</a> <em class="jxr_javadoccomment">     * @param pMode CladosField mode in which the numbers operate.</em>
+<a class="jxr_linenumber" name="L369" href="#L369">369</a> <em class="jxr_javadoccomment">     * @param pCard Cardinal to use when rebuilding the numbers.</em>
+<a class="jxr_linenumber" name="L370" href="#L370">370</a> <em class="jxr_javadoccomment">     * @return Connection after it has had all the numbers zero'd out.</em>
+<a class="jxr_linenumber" name="L371" href="#L371">371</a> <em class="jxr_javadoccomment">     */</em>
+<a class="jxr_linenumber" name="L372" href="#L372">372</a>     <strong class="jxr_keyword">protected</strong> Connection&lt;D&gt; zeroAll(<a name="CladosField" href="../../../org/interworldtransport/cladosF/CladosField.html#CladosField">CladosField</a> pMode, <a name="Cardinal" href="../../../org/interworldtransport/cladosF/Cardinal.html#Cardinal">Cardinal</a> pCard) {
+<a class="jxr_linenumber" name="L373" href="#L373">373</a>         bladeStream().forEach(b -&gt; {
+<a class="jxr_linenumber" name="L374" href="#L374">374</a>              Scale&lt;D&gt; tScale = <strong class="jxr_keyword">new</strong> Scale&lt;D&gt;(mode, algebra2.getBasis(), pCard);                                          <em class="jxr_comment">//Create a zero Scale using the inner algebra</em>
+<a class="jxr_linenumber" name="L375" href="#L375">375</a> 			    mapOfMaps.put(b, tScale);
+<a class="jxr_linenumber" name="L376" href="#L376">376</a>             });
+<a class="jxr_linenumber" name="L377" href="#L377">377</a>         setAltMaps();
+<a class="jxr_linenumber" name="L378" href="#L378">378</a> 		<strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">this</strong>;
+<a class="jxr_linenumber" name="L379" href="#L379">379</a> 	}
+<a class="jxr_linenumber" name="L380" href="#L380">380</a> }
 </pre>
 <hr/>
 <div id="footer">© 2026</div>

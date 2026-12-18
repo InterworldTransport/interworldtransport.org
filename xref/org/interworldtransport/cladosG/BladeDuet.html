@@ -171,9 +171,9 @@
 <a class="jxr_linenumber" name="L163" href="#L163">163</a> <em class="jxr_javadoccomment">	 * &lt;br&gt;&lt;br&gt;</em>
 <a class="jxr_linenumber" name="L164" href="#L164">164</a> <em class="jxr_javadoccomment">	 * The way this works is simple. If the left blades compare to +/-1, return that. If they compare to ZERO,</em>
 <a class="jxr_linenumber" name="L165" href="#L165">165</a> <em class="jxr_javadoccomment">	 * return the comparison of the right blades. This ensures the sort order in maps containing BladeDuets</em>
-<a class="jxr_linenumber" name="L166" href="#L166">166</a> <em class="jxr_javadoccomment">	 * will sort on the left blade first and then the right blade. Remember that blade comparisons use their</em>
-<a class="jxr_linenumber" name="L167" href="#L167">167</a> <em class="jxr_javadoccomment">	 * blade keys, so the net effect of this method for sorting BladeDuet will place them in the same order</em>
-<a class="jxr_linenumber" name="L168" href="#L168">168</a> <em class="jxr_javadoccomment">	 * as the blades appear in a Basis. </em>
+<a class="jxr_linenumber" name="L166" href="#L166">166</a> <em class="jxr_javadoccomment">	 * will sort on the left blade first and then the right blade. Blade comparisons use their</em>
+<a class="jxr_linenumber" name="L167" href="#L167">167</a> <em class="jxr_javadoccomment">	 * order ranks, so the net effect of this method for sorting BladeDuet will place them in the same order</em>
+<a class="jxr_linenumber" name="L168" href="#L168">168</a> <em class="jxr_javadoccomment">	 * as the blades appear in a Basis, using their grade-first order ranks.</em>
 <a class="jxr_linenumber" name="L169" href="#L169">169</a> <em class="jxr_javadoccomment">	 * &lt;br&gt;&lt;br&gt;</em>
 <a class="jxr_linenumber" name="L170" href="#L170">170</a> <em class="jxr_javadoccomment">	 * @param pIn BladeDuet to be compared to this one</em>
 <a class="jxr_linenumber" name="L171" href="#L171">171</a> <em class="jxr_javadoccomment">	 * @return int in {-1, 0, 1} depending on the blade comparisons in the duet.</em>

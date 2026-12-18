@@ -78,13 +78,13 @@
 <a class="jxr_linenumber" name="L70" href="#L70">70</a>              <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">void</strong> testBladeStrings() {
 <a class="jxr_linenumber" name="L71" href="#L71">71</a>                  Blade tB = Blade.createBladePlus(gMax);
 <a class="jxr_linenumber" name="L72" href="#L72">72</a>                  Generator.stream(gMax.ord).forEach(g-&gt; tB.add(g));
-<a class="jxr_linenumber" name="L73" href="#L73">73</a>                  String regString = <span class="jxr_string">"\t&lt;Blade key=\&quot;81985529216486896\&quot; bitKey=\&quot;0b111111111111111\&quot; generators=\&quot;E1,E2,E3,E4,E5,E6,E7,E8,E9,EA,EB,EC,ED,EE,EF\&quot; /&gt;\n"</span>;
-<a class="jxr_linenumber" name="L74" href="#L74">74</a>                  String ordString = <span class="jxr_string">"\t&lt;Blade key=\&quot;81985529216486895\&quot; bitKey=\&quot;0b111111111111111\&quot; generators=\&quot;1,2,3,4,5,6,7,8,9,10,11,12,13,14,15\&quot; /&gt;\n"</span>;
+<a class="jxr_linenumber" name="L73" href="#L73">73</a>                  String regString = <span class="jxr_string">"\t&lt;Blade key=\&quot;32767\&quot; bitKey=\&quot;0b111111111111111\&quot; generators=\&quot;E1,E2,E3,E4,E5,E6,E7,E8,E9,EA,EB,EC,ED,EE,EF\&quot; /&gt;\n"</span>;
+<a class="jxr_linenumber" name="L74" href="#L74">74</a>                  String ordString = <span class="jxr_string">"\t&lt;Blade key=\&quot;32767\&quot; bitKey=\&quot;0b111111111111111\&quot; generators=\&quot;1,2,3,4,5,6,7,8,9,10,11,12,13,14,15\&quot; /&gt;\n"</span>;
 <a class="jxr_linenumber" name="L75" href="#L75">75</a>                  String test1 = GExporter.toXMLString(tB,<span class="jxr_string">"\t"</span>);
 <a class="jxr_linenumber" name="L76" href="#L76">76</a>                  String test2 = GExporter.toXMLOrdString(tB,<span class="jxr_string">"\t"</span>);
 <a class="jxr_linenumber" name="L77" href="#L77">77</a>  
-<a class="jxr_linenumber" name="L78" href="#L78">78</a>                  assertTrue(test1.compareTo(regString) == -1); <em class="jxr_comment">// blade key is off by one (too much) on the last digit</em>
-<a class="jxr_linenumber" name="L79" href="#L79">79</a>                  assertTrue(test2.compareTo(ordString) == 0); <em class="jxr_comment">// blade key is exact match this time</em>
+<a class="jxr_linenumber" name="L78" href="#L78">78</a>                  assertTrue(test1.compareTo(regString) == 0);
+<a class="jxr_linenumber" name="L79" href="#L79">79</a>                  assertTrue(test2.compareTo(ordString) == 0);
 <a class="jxr_linenumber" name="L80" href="#L80">80</a>  
 <a class="jxr_linenumber" name="L81" href="#L81">81</a>                  String tOut = GExporter.toJSON(tB, <strong class="jxr_keyword">true</strong>);
 <a class="jxr_linenumber" name="L82" href="#L82">82</a>                  assertNotNull(tOut);
@@ -115,11 +115,11 @@
 <a class="jxr_linenumber" name="L107" href="#L107">107</a>                 String xml = GExporter.toXMLString(tBasis12, <span class="jxr_string">""</span>);
 <a class="jxr_linenumber" name="L108" href="#L108">108</a>                         <em class="jxr_comment">//System.out.println("Character Count: "+xml.length());</em>
 <a class="jxr_linenumber" name="L109" href="#L109">109</a>                 assertTrue(xml != <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L110" href="#L110">110</a>                 assertTrue(xml.length() == 329486);
+<a class="jxr_linenumber" name="L110" href="#L110">110</a>                 assertTrue(xml.length() == 318995);
 <a class="jxr_linenumber" name="L111" href="#L111">111</a>                 xml = GExporter.toXMLString(tBasis12, <strong class="jxr_keyword">null</strong>);
 <a class="jxr_linenumber" name="L112" href="#L112">112</a>                         <em class="jxr_comment">//System.out.println("Character Count: "+xml.length());</em>
 <a class="jxr_linenumber" name="L113" href="#L113">113</a>                 assertTrue(xml != <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L114" href="#L114">114</a>                 assertTrue(xml.length() == 354176);
+<a class="jxr_linenumber" name="L114" href="#L114">114</a>                 assertTrue(xml.length() == 343685);
 <a class="jxr_linenumber" name="L115" href="#L115">115</a> 
 <a class="jxr_linenumber" name="L116" href="#L116">116</a>                 String tOut = GExporter.toJSON(<strong class="jxr_keyword">new</strong> Basis(Generator.E2));
 <a class="jxr_linenumber" name="L117" href="#L117">117</a>                 assertNotNull(tOut);
@@ -162,7 +162,7 @@
 <a class="jxr_linenumber" name="L154" href="#L154">154</a>                 String test = GExporter.toXMLString(alg1, <span class="jxr_string">""</span>);
 <a class="jxr_linenumber" name="L155" href="#L155">155</a>                             <em class="jxr_comment">//System.out.println("Character Count: "+test.length());</em>
 <a class="jxr_linenumber" name="L156" href="#L156">156</a>                 assertTrue(test != <strong class="jxr_keyword">null</strong>);
-<a class="jxr_linenumber" name="L157" href="#L157">157</a>                 assertTrue(test.length() == 88175505);
+<a class="jxr_linenumber" name="L157" href="#L157">157</a>                 assertTrue(test.length() == 88165014);
 <a class="jxr_linenumber" name="L158" href="#L158">158</a>             }
 <a class="jxr_linenumber" name="L159" href="#L159">159</a> 
 <a class="jxr_linenumber" name="L160" href="#L160">160</a> 
