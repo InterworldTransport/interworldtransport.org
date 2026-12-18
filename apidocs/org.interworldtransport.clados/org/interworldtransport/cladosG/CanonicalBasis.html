@@ -175,10 +175,10 @@ Blade is found OR -1 if it wasn't found.</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Get an index to the first blade of grade specified by the parameter.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>long</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getKey(int)" class="member-name-link">getKey</a><wbr>(int&nbsp;p1)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Return the long at p1 in the EddingtonKey array.</div>
+<div class="block">Return the order rank of the blade at p1.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getPScalarBlade()" class="member-name-link">getPScalarBlade</a>()</code></div>
@@ -211,11 +211,10 @@ Basis.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">This method should answer the question whether the offered blade is in the basis.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/LongStream.html" title="interface in java.util.stream" class="external-link">LongStream</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/IntStream.html" title="interface in java.util.stream" class="external-link">IntStream</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#keyStream()" class="member-name-link">keyStream</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Similar to bladestream(), this method returns a stream of boxed long integers
-that represents blade keys.</div>
+<div class="block">Similar to bladestream(), this method returns a stream of integer blade ranks.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#validateBladeIndex(int)" class="member-name-link">validateBladeIndex</a><wbr>(int&nbsp;pIn)</code></div>
@@ -400,14 +399,14 @@ for testing purposes, but should be avoided as much as possible.
 <section class="detail" id="getKey(int)">
 <h3>getKey</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">long</span>&nbsp;<span class="element-name">getKey</span><wbr><span class="parameters">(int&nbsp;p1)</span></div>
-<div class="block">Return the long at p1 in the EddingtonKey array.
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">getKey</span><wbr><span class="parameters">(int&nbsp;p1)</span></div>
+<div class="block">Return the order rank of the blade at p1.
 <br></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>p1</code> - short This is the desired key at p1 .</dd>
+<dd><code>p1</code> - int zero-based blade index</dd>
 <dt>Returns:</dt>
-<dd>long</dd>
+<dd>int zero-based order rank</dd>
 </dl>
 </div>
 </section>
@@ -496,8 +495,8 @@ supported by Java.
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">hasBlade</span><wbr><span class="parameters">(<a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a>&nbsp;pB)</span></div>
 <div class="block">This method should answer the question whether the offered blade is in the basis.
-How it does so is up to the concrete class to decide, but the usual way involves
-testing for keys in a list or map containing the blades of the basis.
+How it does so is up to the concrete class to decide, usually by checking the
+blade's generator set against the space spanned by the basis.
 <br></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -512,13 +511,12 @@ testing for keys in a list or map containing the blades of the basis.
 <section class="detail" id="keyStream()">
 <h3>keyStream</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/LongStream.html" title="interface in java.util.stream" class="external-link">LongStream</a></span>&nbsp;<span class="element-name">keyStream</span>()</div>
-<div class="block">Similar to bladestream(), this method returns a stream of boxed long integers
-that represents blade keys.
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/IntStream.html" title="interface in java.util.stream" class="external-link">IntStream</a></span>&nbsp;<span class="element-name">keyStream</span>()</div>
+<div class="block">Similar to bladestream(), this method returns a stream of integer blade ranks.
 <br></div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>LongStream of blade keys.</dd>
+<dd>IntStream of blade ranks.</dd>
 </dl>
 </div>
 </section>

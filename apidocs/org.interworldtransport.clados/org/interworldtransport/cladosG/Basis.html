@@ -152,22 +152,9 @@ though, so this is a potential source of error. It really SHOULD be
 immutable once constructed correctly. Same goes for the Blades contained in
 the ArrayList.
 <br><br>
-Blade keys are now stored inside the Blades. There is no separate array for
-them in the Basis. The primary use for keys is sorting the Blades and
-detecting which blade is found at the head of the list for each grade. This
-is useful when multiplying multivectors that are sparsely populated in terms
-of their coefficients. The multiplication algorithm can skip over grades not
-present in the multivector and skip potentially large blocks in the sums with
-vanishing contributions. However, sparseness is detected using a
-multivector's key and NOT a Blade's key. Once Blades are sorted into a basis,
-blade keys are only used to name them in maps.
-<br><br>
-NOTE that Blade keys are currently kept as long integers. The key for a
-pscalar in a 14 generator basis is 2234152501943160L. For 15 generator
-algebras the key is 81985529216486896L. Long integers can't hold keys much
-larger than that. At some point keys will shift to Java's BigInteger class
-and impose another performance penalty. Not yet, though. Best practice would
-be to avoid computations demanding heavy use of blade keys.
+Each Blade carries a zero-based order rank. The rank orders blades first by
+grade and then lexicographically by generator ordinal, which allows the Basis
+to derive both a blade's index and each grade's starting index without a map.
 <br><br>
 The data in this class is stored in objects instead of arrays of primitives.
 This is intentional. Doing so allows a system to lay them out in memory in
@@ -186,13 +173,9 @@ More can be used, but one must change the 'magic numbers' in the
 CladosConstant class and recompile.
 <br><br>
 There IS a sort buried in the constructor for a Basis. After Blades are
-generated using the private powerSet method, they are sorted on the 'natural
-order'. Blades implement Comparable and use their keys for compareTo(). THAT
-is why blade keys are now buried in Blade objects. Doing so enables one line
-of code here to use Java's Collections class to decide what sorting algorithm
-to use. That means this class no longer implements its own sort algorithm. It
-is likely the developer community is much better at writing sort algorithms,
-so this is recognition of that reality.
+generated using the private powerSet method, they are sorted by their order
+ranks. This preserves contiguous grades while making each rank equal to the
+blade's zero-based position in the completed Basis.
 <br><br>
 This class probably should be implemented as a Java enumeration. It might be
 some day. The problem with that is construction time scales as O(N^2).
@@ -319,10 +302,10 @@ Blade is found OR -1 if it wasn't found.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get an index to the first blade of grade specified by the parameter.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getKey(int)" class="member-name-link">getKey</a><wbr>(int&nbsp;p1)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Return the long key for the blade at p1 in keyIndexMap.</div>
+<div class="block">Return the order rank for the blade at p1.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPScalarBlade()" class="member-name-link">getPScalarBlade</a>()</code></div>
@@ -357,11 +340,10 @@ Blade is found OR -1 if it wasn't found.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/LongStream.html" title="interface in java.util.stream" class="external-link">LongStream</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/IntStream.html" title="interface in java.util.stream" class="external-link">IntStream</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#keyStream()" class="member-name-link">keyStream</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Similar to bladestream(), this method returns a stream of boxed long integers
-that represents blade keys.</div>
+<div class="block">Similar to bladestream(), this method returns a stream of integer blade ranks.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumSet.html" title="class in java.util" class="external-link">EnumSet</a>&lt;<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&gt;&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#powerSet(java.util.Set)" class="member-name-link">powerSet</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="interface in java.util" class="external-link">Set</a>&lt;<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&gt;&nbsp;inSet)</code></div>
@@ -414,10 +396,10 @@ that represents blade keys.</div>
 associated with an algebra. The list size is ALWAYS bladeCount which is
 ALWAYS 2^(# of generators available). Also, the list is ALWAYS ordered such
 that Blade keys ascend as one iterates along the list.
-<br>
+<br><br>
 Every list entry is a blade. ArrayList DOES allow for null entries, but
 methods in this class MUST prevent that from happening.
-<br>
+<br><br>
 While modern lingo refers to this as the canonical basis, Ken Greider tended
 to describe it as the EDDINGTON BASIS. The reason for that comes from the
 physical interpretation which he felt traced to Eddington. Greider preferred
@@ -437,8 +419,7 @@ the basis of the vector space spanned by all the blades.</div>
 <div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">uuid</span></div>
 <div class="block">Unique string (hopefully) that provides a machine readable name more likely
 to be unique. Used by apps that need more than the human readable name to
-avoid duplicating objects unnecessarily.
-<br></div>
+avoid duplicating objects unnecessarily.</div>
 </div>
 </section>
 </li>
@@ -459,7 +440,7 @@ avoid duplicating objects unnecessarily.
 parameter. It can be instantiated on its own for demonstration purposes, but
 it has no awareness of the addition and multiplication operations in an
 algebra, so all it does is show the basis.
-<br></div>
+<br><br></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>pGens</code> - byte This is the number of generators that make up the basis</dd>
@@ -628,7 +609,7 @@ look at it is it expands on what bladeOfGradeStream() produces by covering more 
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">find</span><wbr><span class="parameters">(<a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a>&nbsp;pIn)</span></div>
 <div class="block">Old-fashioned 'find' method that reports index location in the basis where a
 Blade is found OR -1 if it wasn't found.
-<br></div>
+<br><br></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="CanonicalBasis.html#find(org.interworldtransport.cladosG.Blade)">find</a></code>&nbsp;in interface&nbsp;<code><a href="CanonicalBasis.html" title="interface in org.interworldtransport.cladosG">CanonicalBasis</a></code></dd>
@@ -648,7 +629,7 @@ Blade is found OR -1 if it wasn't found.
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getBladeCount</span>()</div>
 <div class="block">Return the number of independent blades in the basis. This is the same as the
 linear dimension of an algebra that uses this basis.
-<br></div>
+<br><br></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="CanonicalBasis.html#getBladeCount()">getBladeCount</a></code>&nbsp;in interface&nbsp;<code><a href="CanonicalBasis.html" title="interface in org.interworldtransport.cladosG">CanonicalBasis</a></code></dd>
@@ -668,7 +649,7 @@ basis this is a measure of the number of distinct generator subset types that
 can be formed where the element count determines the type. Because the empty
 set includes no generators, GradeCount will always be one more than the
 number of generators.
-<br></div>
+<br><br></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="CanonicalBasis.html#getGradeCount()">getGradeCount</a></code>&nbsp;in interface&nbsp;<code><a href="CanonicalBasis.html" title="interface in org.interworldtransport.cladosG">CanonicalBasis</a></code></dd>
@@ -685,7 +666,7 @@ number of generators.
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html" title="class in java.util" class="external-link">ArrayList</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">getGrades</span>()</div>
 <div class="block">This method simply delivers the otherwise private grade range list. Useful
 for testing purposes, but should be avoided as much as possible.
-<br></div>
+<br><br></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="CanonicalBasis.html#getGrades()">getGrades</a></code>&nbsp;in interface&nbsp;<code><a href="CanonicalBasis.html" title="interface in org.interworldtransport.cladosG">CanonicalBasis</a></code></dd>
@@ -701,7 +682,7 @@ for testing purposes, but should be avoided as much as possible.
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getGradeStart</span><wbr><span class="parameters">(byte&nbsp;p1)</span></div>
 <div class="block">Get an index to the first blade of grade specified by the parameter.
-<br></div>
+<br><br></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="CanonicalBasis.html#getGradeStart(byte)">getGradeStart</a></code>&nbsp;in interface&nbsp;<code><a href="CanonicalBasis.html" title="interface in org.interworldtransport.cladosG">CanonicalBasis</a></code></dd>
@@ -717,19 +698,19 @@ for testing purposes, but should be avoided as much as possible.
 <section class="detail" id="getKey(int)">
 <h3>getKey</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">getKey</span><wbr><span class="parameters">(int&nbsp;p1)</span></div>
-<div class="block">Return the long key for the blade at p1 in keyIndexMap.
-<br>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getKey</span><wbr><span class="parameters">(int&nbsp;p1)</span></div>
+<div class="block">Return the order rank for the blade at p1.
+<br><br>
 There is no telling what blade is at the indexed location.
-This just returns the key for it assuming it is there.
-<br></div>
+This just returns its order rank if the index is valid.
+<br><br></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="CanonicalBasis.html#getKey(int)">getKey</a></code>&nbsp;in interface&nbsp;<code><a href="CanonicalBasis.html" title="interface in org.interworldtransport.cladosG">CanonicalBasis</a></code></dd>
 <dt>Parameters:</dt>
-<dd><code>p1</code> - int This is the desired key for the value p1 .</dd>
+<dd><code>p1</code> - zero-based index of the blade in the basis</dd>
 <dt>Returns:</dt>
-<dd>long</dd>
+<dd>int</dd>
 </dl>
 </div>
 </section>
@@ -758,7 +739,7 @@ last blade in the basis.
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getPScalarStart</span>()</div>
 <div class="block">This is a special version of getGradeStart() that finds the highest grade.
-<br></div>
+<br><br></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="CanonicalBasis.html#getPScalarStart()">getPScalarStart</a></code>&nbsp;in interface&nbsp;<code><a href="CanonicalBasis.html" title="interface in org.interworldtransport.cladosG">CanonicalBasis</a></code></dd>
@@ -832,8 +813,8 @@ supported by Java.
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasBlade</span><wbr><span class="parameters">(<a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a>&nbsp;pB)</span></div>
 <div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="CanonicalBasis.html#hasBlade(org.interworldtransport.cladosG.Blade)">CanonicalBasis</a></code></span></div>
 <div class="block">This method should answer the question whether the offered blade is in the basis.
-How it does so is up to the concrete class to decide, but the usual way involves
-testing for keys in a list or map containing the blades of the basis.
+How it does so is up to the concrete class to decide, usually by checking the
+blade's generator set against the space spanned by the basis.
 <br></div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -862,16 +843,15 @@ testing for keys in a list or map containing the blades of the basis.
 <section class="detail" id="keyStream()">
 <h3>keyStream</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/LongStream.html" title="interface in java.util.stream" class="external-link">LongStream</a></span>&nbsp;<span class="element-name">keyStream</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/IntStream.html" title="interface in java.util.stream" class="external-link">IntStream</a></span>&nbsp;<span class="element-name">keyStream</span>()</div>
 <div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="CanonicalBasis.html#keyStream()">CanonicalBasis</a></code></span></div>
-<div class="block">Similar to bladestream(), this method returns a stream of boxed long integers
-that represents blade keys.
+<div class="block">Similar to bladestream(), this method returns a stream of integer blade ranks.
 <br></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="CanonicalBasis.html#keyStream()">keyStream</a></code>&nbsp;in interface&nbsp;<code><a href="CanonicalBasis.html" title="interface in org.interworldtransport.cladosG">CanonicalBasis</a></code></dd>
 <dt>Returns:</dt>
-<dd>LongStream of blade keys.</dd>
+<dd>IntStream of blade ranks.</dd>
 </dl>
 </div>
 </section>
@@ -884,7 +864,7 @@ that represents blade keys.
 <div class="block">This is a validator detects blade out of range issues. If one tries to name a
 blade by its index, it is always possible for the offered integer to be out
 of range.
-<br></div>
+<br><br></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="CanonicalBasis.html#validateBladeIndex(int)">validateBladeIndex</a></code>&nbsp;in interface&nbsp;<code><a href="CanonicalBasis.html" title="interface in org.interworldtransport.cladosG">CanonicalBasis</a></code></dd>
@@ -904,7 +884,7 @@ of range.
 <div class="block">This is a validator detects grade out of range issues. If one tries to name a
 grade by its index, it is always possible for the offered integer to be out
 of range.
-<br></div>
+<br><br></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="CanonicalBasis.html#validateGradeIndex(int)">validateGradeIndex</a></code>&nbsp;in interface&nbsp;<code><a href="CanonicalBasis.html" title="interface in org.interworldtransport.cladosG">CanonicalBasis</a></code></dd>

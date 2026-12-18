@@ -147,10 +147,10 @@ both use the same set of generators.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
 <div class="block">Simple grade tester.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>long</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#key()" class="member-name-link">key</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">"Key" is a representation of a blade used by a comparator.</div>
+<div class="block">"Key" is the zero-based grade-first, lexicographic rank of a blade.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>byte</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#rank()" class="member-name-link">rank</a>()</code></div>
@@ -267,20 +267,18 @@ must be able to stream their generators no matter how they represent generators.
 <section class="detail" id="key()">
 <h3>key</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">long</span>&nbsp;<span class="element-name">key</span>()</div>
-<div class="block">"Key" is a representation of a blade used by a comparator. All classes acting as blades
-must be able to return this key even if they don't store it internally.
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">key</span>()</div>
+<div class="block">"Key" is the zero-based grade-first, lexicographic rank of a blade. All classes
+acting as blades must be able to return this key even if they don't store it.
 <br><br>
-It is most likely that the "Key" will be the "Bit Key", but this interface doesn't 
-require that to be true. A Blades's comparator gets used to sort blades into a basis
-and Bit Key suffices, but there might be other requirements of the comparator that 
-Bit Key cannot serve. That's why this interface distinguishes Key from Bit Key.
+The key is distinct from the bitKey because it includes grade ordering and
+generator-space ordering, not just the generator subset.
 <br><br>
 How a blade stores the Key (or if it even does) doesn't matter to the interface.
-What matters is being able to return a base-10 long integer representation of the key.</div>
+What matters is being able to return an integer rank in the blade ordering.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>long base-10 representation of the blade's key.</dd>
+<dd>int zero-based position of the blade in its generator space.</dd>
 </dl>
 </div>
 </section>

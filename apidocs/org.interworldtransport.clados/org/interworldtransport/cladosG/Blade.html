@@ -140,23 +140,23 @@ initTheme();
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">Blade</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class in java.lang" class="external-link">Object</a>
 implements <a href="CanonicalBlade.html" title="interface in org.interworldtransport.cladosG">CanonicalBlade</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Comparable.html" title="interface in java.lang" class="external-link">Comparable</a>&lt;<a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a>&gt;</span></div>
-<div class="block">A (@code Blade) is essentially an outer product space built from 0 to many vectors.If the vectors aren't parallel, 
+<div class="block">A (@code Blade) is essentially an outer product space built from 0 to many vectors.If the vectors aren't parallel,
 the blade is of higher rank than a vector. At this low level, though, there is no concept of an inner product, thus no
-sense of 'parallel'. That leaves a blade as an ordered 'set' of distinct directions and a few supporting elements 
-including a long integer key useful for comparisons and byte integer necessary for knowing how many possible 
+sense of 'parallel'. That leaves a blade as an ordered 'set' of distinct directions and a few supporting elements
+including an integer key useful for comparisons and byte integer necessary for knowing how many possible
 directions might ever be added to this blade.
 <br><br>
 The directions are simply Generators from an enumeration class. They are kept in an EnumSet which uses as its sense of
-order the same order generators are enumerated in their class. At present, the supported number of 'directions' 
+order the same order generators are enumerated in their class. At present, the supported number of 'directions'
 is 0 to 15, so the enumeration class lists 15 possible generators.
 <br><br>
-The EnumSet keeps Generators in their natural order. If a new direction is added, the EnumSet will handle it 'late' in 
-the computational sense. In other words, it doesn't matter where the new generator gets added. It matters ONLY when 
-generators are iterated later when establishing a product table or generating a blade key. Iterators will always 
+The EnumSet keeps Generators in their natural order. If a new direction is added, the EnumSet will handle it 'late' in
+the computational sense. In other words, it doesn't matter where the new generator gets added. It matters ONLY when
+generators are iterated later when establishing a product table or generating a blade key. Iterators will always
 deliver directions in the same order.
 <br><br>
-For example, if a sub-manifold has six possible directions from a point, a Blade will contain zero to six of them 
-represented as generators E1 through E6. If only 3 are in the Blade (making it a 3-blade) then ANY three will be in the 
+For example, if a sub-manifold has six possible directions from a point, a Blade will contain zero to six of them
+represented as generators E1 through E6. If only 3 are in the Blade (making it a 3-blade) then ANY three will be in the
 EnumSet. Perhaps E2, E3, E5. If the EnumSet is empty, zero directions are contained and the blade represents a scalar.
 <br><br></div>
 <dl class="notes">
@@ -206,7 +206,7 @@ EnumSet. Perhaps E2, E3, E5. If the EnumSet is empty, zero directions are contai
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(byte,java.util.EnumSet)" class="member-name-link">Blade</a><wbr>(byte&nbsp;pMaxGen,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumSet.html" title="class in java.util" class="external-link">EnumSet</a>&lt;<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&gt;&nbsp;pDirs)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">This is a maximal constructor that establishes the blade's future maxGen expectations AND provides an array of 
+<div class="block">This is a maximal constructor that establishes the blade's future maxGen expectations AND provides an array of
 directions to load into the blade.</div>
 </div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(byte,org.interworldtransport.cladosG.Generator%5B%5D)" class="member-name-link">Blade</a><wbr>(byte&nbsp;pMaxGen,
@@ -222,7 +222,7 @@ expectations AND provides an array of directions to load into the blade.</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.interworldtransport.cladosG.Blade,org.interworldtransport.cladosG.Generator)" class="member-name-link">Blade</a><wbr>(<a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a>&nbsp;pB,
  <a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&nbsp;pGen)</code></div>
 <div class="col-last even-row-color">
-<div class="block">This is a copy constructor that builds an identical blade, but with a maximum generator size just big enough 
+<div class="block">This is a copy constructor that builds an identical blade, but with a maximum generator size just big enough
 to make room for adding the offered generator.</div>
 </div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(org.interworldtransport.cladosG.Generator)" class="member-name-link">Blade</a><wbr>(<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&nbsp;pMaxGen)</code></div>
@@ -232,7 +232,7 @@ to make room for adding the offered generator.</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.interworldtransport.cladosG.Generator,java.util.EnumSet)" class="member-name-link">Blade</a><wbr>(<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&nbsp;pGen,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumSet.html" title="class in java.util" class="external-link">EnumSet</a>&lt;<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&gt;&nbsp;pDirs)</code></div>
 <div class="col-last even-row-color">
-<div class="block">This is a maximal constructor that establishes the blade's future maxGen expectations AND provides an array of 
+<div class="block">This is a maximal constructor that establishes the blade's future maxGen expectations AND provides an array of
 directions to load into the blade.</div>
 </div>
 </div>
@@ -291,25 +291,25 @@ a scalar blade if the integer is out of supported range.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#createBlade(org.interworldtransport.cladosG.Blade)" class="member-name-link">createBlade</a><wbr>(<a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a>&nbsp;pB)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">This method is very similar to createBlade(byte) but because it uses an full Blade it can bypass the 
+<div class="block">This method is very similar to createBlade(byte) but because it uses an full Blade it can bypass the
 safety check for support validity.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#createBlade(org.interworldtransport.cladosG.Generator)" class="member-name-link">createBlade</a><wbr>(<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&nbsp;pGen)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">This method is very similar to createBlade(byte) but because it uses an actual generator it can bypass 
+<div class="block">This method is very similar to createBlade(byte) but because it uses an actual generator it can bypass
 the safety check for support validity.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#createBladePlus(org.interworldtransport.cladosG.Generator)" class="member-name-link">createBladePlus</a><wbr>(<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&nbsp;pGen)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">This method is very similar to createBlade(byte) but because it uses an actual generator it can bypass 
+<div class="block">This method is very similar to createBlade(byte) but because it uses an actual generator it can bypass
 the safety check for support validity.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#createPScalarBlade(org.interworldtransport.cladosG.Generator)" class="member-name-link">createPScalarBlade</a><wbr>(<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&nbsp;pGen)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">This method is very similar to createPScalarBlade(byte) but because it uses an actual generator it can 
+<div class="block">This method is very similar to createPScalarBlade(byte) but because it uses an actual generator it can
 bypass the safety check for support validity.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static final <a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a></code></div>
@@ -351,7 +351,7 @@ the blade, but reports the fact with an Optional instead of a boolean.</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Simple grade tester.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#key()" class="member-name-link">key</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">This is just a getter method named to support consumers at the end of streams
@@ -468,7 +468,7 @@ Once set, this value should never change.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Blade</span><wbr><span class="parameters">(<a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a>&nbsp;pB,
  <a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&nbsp;pGen)</span></div>
-<div class="block">This is a copy constructor that builds an identical blade, but with a maximum generator size just big enough 
+<div class="block">This is a copy constructor that builds an identical blade, but with a maximum generator size just big enough
 to make room for adding the offered generator.
 <br><br>
 IF the new blade would be bigger than the maximum supported size then a copy of pB is constructed instead.
@@ -486,7 +486,7 @@ IF the new blade would be bigger than the maximum supported size then a copy of 
 <h3>Blade</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Blade</span><wbr><span class="parameters">(byte&nbsp;pMaxGen)</span></div>
-<div class="block">Simple constructor that establishes a SCALAR BLADE with room to expand up to as many generators as the offered integer. 
+<div class="block">Simple constructor that establishes a SCALAR BLADE with room to expand up to as many generators as the offered integer.
 <br><br>
 The constructor converts the offered byte intger to a Generator and then calls the constructor that uses a Generator.
 If the byte offered is outside the supported range, a scalar blade with only room for a scalar will be generated.
@@ -520,7 +520,7 @@ If the generator offered is null, a scalar blade with only room for a scalar wil
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Blade</span><wbr><span class="parameters">(<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&nbsp;pGen,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumSet.html" title="class in java.util" class="external-link">EnumSet</a>&lt;<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&gt;&nbsp;pDirs)</span></div>
-<div class="block">This is a maximal constructor that establishes the blade's future maxGen expectations AND provides an array of 
+<div class="block">This is a maximal constructor that establishes the blade's future maxGen expectations AND provides an array of
 directions to load into the blade.
 <br><br></div>
 <dl class="notes">
@@ -537,7 +537,7 @@ directions to load into the blade.
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Blade</span><wbr><span class="parameters">(byte&nbsp;pMaxGen,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumSet.html" title="class in java.util" class="external-link">EnumSet</a>&lt;<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&gt;&nbsp;pDirs)</span></div>
-<div class="block">This is a maximal constructor that establishes the blade's future maxGen expectations AND provides an array of 
+<div class="block">This is a maximal constructor that establishes the blade's future maxGen expectations AND provides an array of
 directions to load into the blade.
 <br><br></div>
 <dl class="notes">
@@ -580,8 +580,8 @@ expectations AND provides an array of directions to load into the blade.
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a></span>&nbsp;<span class="element-name">augmentBlade</span><wbr><span class="parameters">(<a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a>&nbsp;pB,
  <a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&nbsp;pG)</span></div>
-<div class="block">This method will try to deliver a Blade with one more generator in its internal set. The maximum generator 
-will be set to the larger of the offered generator or the largest one in the blade being copied. If the old 
+<div class="block">This method will try to deliver a Blade with one more generator in its internal set. The maximum generator
+will be set to the larger of the offered generator or the largest one in the blade being copied. If the old
 Blade already had the generator, it comes back as a copy.
 <br><br>
 Note that once maxGen is set for a Blade it CANNOT be changed.
@@ -620,8 +620,8 @@ a scalar blade if the integer is out of supported range.
 <h3>createBlade</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a></span>&nbsp;<span class="element-name">createBlade</span><wbr><span class="parameters">(<a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a>&nbsp;pB)</span></div>
-<div class="block">This method is very similar to createBlade(byte) but because it uses an full Blade it can bypass the 
-safety check for support validity. The Generator enumeration is assumed to have ONLY generators that 
+<div class="block">This method is very similar to createBlade(byte) but because it uses an full Blade it can bypass the
+safety check for support validity. The Generator enumeration is assumed to have ONLY generators that
 can be supported by internal representations of blades, bases, and products.
 <br></div>
 <dl class="notes">
@@ -638,8 +638,8 @@ can be supported by internal representations of blades, bases, and products.
 <h3>createBlade</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a></span>&nbsp;<span class="element-name">createBlade</span><wbr><span class="parameters">(<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&nbsp;pGen)</span></div>
-<div class="block">This method is very similar to createBlade(byte) but because it uses an actual generator it can bypass 
-the safety check for support validity. 
+<div class="block">This method is very similar to createBlade(byte) but because it uses an actual generator it can bypass
+the safety check for support validity.
 <br><br></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -655,8 +655,8 @@ the safety check for support validity.
 <h3>createBladePlus</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a></span>&nbsp;<span class="element-name">createBladePlus</span><wbr><span class="parameters">(<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&nbsp;pGen)</span></div>
-<div class="block">This method is very similar to createBlade(byte) but because it uses an actual generator it can bypass 
-the safety check for support validity. 
+<div class="block">This method is very similar to createBlade(byte) but because it uses an actual generator it can bypass
+the safety check for support validity.
 <br><br></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -672,8 +672,8 @@ the safety check for support validity.
 <h3>createPScalarBlade</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a></span>&nbsp;<span class="element-name">createPScalarBlade</span><wbr><span class="parameters">(<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&nbsp;pGen)</span></div>
-<div class="block">This method is very similar to createPScalarBlade(byte) but because it uses an actual generator it can 
-bypass the safety check for support validity. 
+<div class="block">This method is very similar to createPScalarBlade(byte) but because it uses an actual generator it can
+bypass the safety check for support validity.
 <br><br></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -827,11 +827,12 @@ of blades. This is how one gets a stream of blade keys.
 <h3>compareTo</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">compareTo</span><wbr><span class="parameters">(<a href="Blade.html" title="class in org.interworldtransport.cladosG">Blade</a>&nbsp;pIn)</span></div>
-<div class="block">The method needs to be as efficient as possible because it is used in comparators. It determines 
+<div class="block">The method needs to be as efficient as possible because it is used in comparators. It determines
 the sort order of blades in a basis, thus the streaming order for coefficients in a Scale.
 <br><br>
-This function is WHY Blades keep a Long key. The bit key suffices to distinguish blades, but not 
-to sort them into grades in a basis.
+Blades are compared by grade and then lexicographically by generator ordinal,
+independent of the maximum generator space. This lets maps match equivalent
+blades from different-sized spaces.
 <br><br></div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -839,8 +840,7 @@ to sort them into grades in a basis.
 <dt>Parameters:</dt>
 <dd><code>pIn</code> - Blade to be compared to this one</dd>
 <dt>Returns:</dt>
-<dd>int     in {-1, 0, 1} depending on the size of the offered blade's long integer key relative 
-                                to this one. If the incoming long key is larger the integer returned is +1.</dd>
+<dd>int in {-1, 0, 1} according to grade and lexicographic generator order.</dd>
 </dl>
 </div>
 </section>
@@ -896,7 +896,7 @@ used mostly to populate lists, maps, and in export functions.
 <h3>generatorStream</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="Generator.html" title="enum class in org.interworldtransport.cladosG">Generator</a>&gt;</span>&nbsp;<span class="element-name">generatorStream</span>()</div>
-<div class="block">This is the streaming version of the getGenerators() method. Consumers of a 
+<div class="block">This is the streaming version of the getGenerators() method. Consumers of a
 list of the generators often work with streams of them.
 <br></div>
 <dl class="notes">
@@ -924,7 +924,7 @@ list of the generators often work with streams of them.
 <section class="detail" id="key()">
 <h3>key</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">key</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">key</span>()</div>
 <div class="block">This is just a getter method named to support consumers at the end of streams
 of blades. This is how one gets a stream of blade keys.
 <br></div>
@@ -932,7 +932,7 @@ of blades. This is how one gets a stream of blade keys.
 <dt>Specified by:</dt>
 <dd><code><a href="CanonicalBlade.html#key()">key</a></code>&nbsp;in interface&nbsp;<code><a href="CanonicalBlade.html" title="interface in org.interworldtransport.cladosG">CanonicalBlade</a></code></dd>
 <dt>Returns:</dt>
-<dd>key Returns the blade's long integer key.</dd>
+<dd>key Returns the blade's integer order rank.</dd>
 </dl>
 </div>
 </section>

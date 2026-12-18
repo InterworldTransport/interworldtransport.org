@@ -202,8 +202,7 @@ to find when they change in the future.
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pow(byte,int)" class="member-name-link">pow</a><wbr>(byte&nbsp;base,
  int&nbsp;exponent)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">This small function is for key building and exist soley because java's Math.pow() accepts doubles 
-and returns a double.</div>
+<div class="block">This helper computes integer powers used in grade-mask and sparse-coefficient calculations.</div>
 </div>
 </div>
 </div>
@@ -348,9 +347,9 @@ class, we keep them here.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class in java.lang" class="external-link">Long</a></span>&nbsp;<span class="element-name">pow</span><wbr><span class="parameters">(byte&nbsp;base,
  int&nbsp;exponent)</span></div>
-<div class="block">This small function is for key building and exist soley because java's Math.pow() accepts doubles 
-and returns a double. I get why they do that, but I have fairly tight control over the inputs on 
-this method in the Blade and Basis classes, so overflow isn't likely. 
+<div class="block">This helper computes integer powers used in grade-mask and sparse-coefficient calculations.
+Exponentiation by squaring avoids converting through floating point; callers must ensure the
+result fits in a long.
 <br><br>
 Having said that (!), future expansion the number of generators that can be used in blades and 
 bases will have to revisit this method since long integers have a limit... even if it is very 
