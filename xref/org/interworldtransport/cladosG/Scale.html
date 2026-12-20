@@ -924,7 +924,7 @@
 <a class="jxr_linenumber" name="L916" href="#L916">916</a> 			<strong class="jxr_keyword">case</strong> 0  : <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> IllegalArgumentException(<span class="jxr_string">"Coefficients passed are a jumbled mess of cardinals."</span>);
 <a class="jxr_linenumber" name="L917" href="#L917">917</a> 			<strong class="jxr_keyword">case</strong> -1 : card = pIn[0].getCardinal();										<em class="jxr_comment">//-1 case ALSO uses +1 action</em>
 <a class="jxr_linenumber" name="L918" href="#L918">918</a> 			<strong class="jxr_keyword">case</strong> +1 : gBasis.bladeStream().forEach(blade -&gt; {
-<a class="jxr_linenumber" name="L919" href="#L919">919</a> 									setNumber(blade, pIn[gBasis.find(blade) - 1]);		<em class="jxr_comment">//nulls checked again which is okay</em>
+<a class="jxr_linenumber" name="L919" href="#L919">919</a> 									setNumber(blade, pIn[blade.key()]);					<em class="jxr_comment">//nulls checked again which is okay</em>
 <a class="jxr_linenumber" name="L920" href="#L920">920</a> 																						<em class="jxr_comment">//the top level check stops ALL mutation.</em>
 <a class="jxr_linenumber" name="L921" href="#L921">921</a> 								});
 <a class="jxr_linenumber" name="L922" href="#L922">922</a> 			<strong class="jxr_keyword">default</strong> : ;
@@ -983,7 +983,7 @@
 <a class="jxr_linenumber" name="L975" href="#L975">975</a> 			<strong class="jxr_keyword">case</strong> +1 : {										<em class="jxr_comment">//The only case we can accept requires perfect cardinal matches.</em>
 <a class="jxr_linenumber" name="L976" href="#L976">976</a> 				<strong class="jxr_keyword">int</strong> init = gBasis.getGradeStart(pGrade);	<em class="jxr_comment">//This is where the pGrade blades start</em>
 <a class="jxr_linenumber" name="L977" href="#L977">977</a> 				gBasis	.bladeOfGradeStream(pGrade)			<em class="jxr_comment">//so stream the blades, match them with pIn[] entries,</em>
-<a class="jxr_linenumber" name="L978" href="#L978">978</a> 						.forEach(blade -&gt; {	map.put(blade, pIn[gBasis.find(blade) - init - 1]);	} );	<em class="jxr_comment">//and 'put' them in map.</em>
+<a class="jxr_linenumber" name="L978" href="#L978">978</a> 						.forEach(blade -&gt; {	map.put(blade, pIn[blade.key() - init]); } );  	<em class="jxr_comment">//and 'put' them in map.</em>
 <a class="jxr_linenumber" name="L979" href="#L979">979</a> 			}
 <a class="jxr_linenumber" name="L980" href="#L980">980</a> 			<strong class="jxr_keyword">default</strong> : ;
 <a class="jxr_linenumber" name="L981" href="#L981">981</a> 		}
@@ -1083,6 +1083,6 @@
 <a class="jxr_linenumber" name="L1075" href="#L1075">1075</a> }
 </pre>
 <hr/>
-<div id="footer">© 2026</div>
+<div id="footer">© 1998–2026</div>
 </body>
 </html>
